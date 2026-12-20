@@ -6,11 +6,11 @@ chapter: false
 pre: " <b> 6. </b> "
 ---
 
-Khi bắt đầu kỳ thực tập tại AWS, em tự đặt cho mình một mục tiêu. Sau ba tháng, khi nhìn vào sơ đồ hạ tầng của một doanh nghiệp, em muốn giải thích được vì sao họ chọn cách thiết kế đó. Nếu doanh nghiệp muốn phục vụ thêm khách hàng hoặc giảm chi phí vận hành, em sẽ đề xuất thay đổi ở đâu? Em muốn có đủ kiến thức để trả lời câu hỏi ấy và hiểu cả những bất lợi mà đề xuất của mình có thể đem lại.
+Khi bắt đầu kỳ thực tập tại AWS, em muốn học cách đọc sơ đồ hạ tầng của một doanh nghiệp và giải thích vì sao đội ngũ kỹ thuật lại chọn cách thiết kế ấy. Xa hơn, em muốn biết khi nào nên giữ nguyên hệ thống, khi nào cần cải tiến và mỗi thay đổi sẽ ảnh hưởng thế nào đến chi phí cũng như trải nghiệm của người dùng.
 
-Nhìn lại [tuần đầu tiên](../1-worklog/1.1-week1/), em còn phải dừng ở từng mũi tên trên sơ đồ một trang web để xem yêu cầu đi từ đâu đến đâu. Đến [tuần 8](../1-worklog/1.8-week8/), em thử dùng sáu trụ cột của AWS Well-Architected để đánh giá một cửa hàng trực tuyến. Em bắt đầu từ một tình huống rất quen thuộc với người mua. Khách đã bấm đặt hàng mà màn hình vẫn báo “Đang xử lý”. Nếu được giao tìm nguyên nhân, em sẽ bắt đầu từ đâu?
+Ở [tuần đầu tiên](../1-worklog/1.1-week1/), em còn phải dừng ở từng mũi tên trên sơ đồ một trang web để xem yêu cầu đi từ đâu đến đâu. Đến [tuần 8](../1-worklog/1.8-week8/), em thử dùng sáu trụ cột của AWS Well-Architected để đánh giá kiến trúc một cửa hàng trực tuyến. Em bắt đầu bằng tình huống khách đã đặt hàng nhưng màn hình vẫn báo “Đang xử lý”.
 
-Lần này, em đã biết tách thời điểm hệ thống nhận yêu cầu khỏi thời điểm đơn hàng được lưu. Em cũng biết chọn số liệu cần xem để phân biệt đơn đang chờ trong hàng đợi với trường hợp ứng dụng xử lý chậm. Đó là lúc em thấy những bài lab riêng lẻ về AWS bắt đầu liên kết với nhau.
+Lúc ấy, em đã biết phân biệt thời điểm hệ thống nhận yêu cầu với thời điểm đơn hàng được lưu. Để tìm nguyên nhân đơn bị chậm, em biết cần xem cả thời gian chờ trong hàng đợi lẫn thời gian xử lý của ứng dụng. Qua bài tập này, em bắt đầu hiểu các dịch vụ mình từng học riêng lẻ phối hợp với nhau như thế nào.
 
 ### Tự đánh giá sau 12 tuần
 
@@ -27,6 +27,8 @@ Lần này, em đã biết tách thời điểm hệ thống nhận yêu cầu k
 
 ### Từ việc đọc kiến trúc đến đề xuất cải tiến
 
-Phần em còn phải rèn nhiều nhất là đưa ra khuyến nghị khi có nhiều phương án cùng đáp ứng yêu cầu. Khi đọc [bài của Vĩ về tối ưu chi phí](../3-blogsposted/3.3-blog3/), em học được cách tách từng khoản để xem thay đổi nào thực sự đáng làm. Áp dụng vào [dự toán của nhóm](../5-workshop/5-cost-optimization/), em thấy CloudFront và WAF chiếm 7,18 USD trong tổng số 8,45 USD mỗi tháng. Đổi gói có thể giảm đáng kể chi phí, nhưng em còn phải xem nhóm có giữ được các quy tắc bảo vệ và mức độ chi tiết của nhật ký cần cho việc tìm lỗi hay không.
+Khi đọc [bài của Vĩ về tối ưu chi phí](../3-blogsposted/3.3-blog3/), em học được cách so sánh từng khoản để biết nên bắt đầu từ đâu. Trong [dự toán của nhóm](../5-workshop/5-cost-optimization/), CloudFront và WAF chiếm 7,18 USD trên tổng số 8,45 USD mỗi tháng. Thoạt nhìn, đổi gói là lựa chọn hấp dẫn. Nhưng trước khi đề xuất, em còn phải kiểm tra xem gói mới có hỗ trợ các quy tắc bảo vệ đang dùng và ghi lại đủ thông tin để nhóm tìm lỗi hay không.
 
-Với những đồ án ở trường và dự án cá nhân sắp tới, em muốn tập viết một trang giải thích cho mỗi quyết định thiết kế quan trọng. Em sẽ ghi lại yêu cầu ban đầu, hai phương án đã cân nhắc và lý do chọn một trong hai. Khi ứng dụng chạy, em sẽ dùng số liệu thực tế để xem nhận định ban đầu của mình đúng đến đâu. Đó là cách em muốn tiếp tục rèn khả năng đánh giá hạ tầng trước khi đảm nhận những hệ thống lớn hơn.
+**Sau 12 tuần, em đã đạt được phần đầu của mục tiêu.** Với những hệ thống có quy mô tương tự các đồ án đã làm, em có thể giải thích cách các thành phần phối hợp, so sánh một số phương án và chỉ ra điểm nên cải thiện. Điều em còn thiếu là kinh nghiệm dùng số liệu vận hành thực tế để đánh giá liệu một thay đổi có đáng với chi phí và rủi ro mà doanh nghiệp phải chịu hay không.
+
+Trong các đồ án ở trường và dự án cá nhân sắp tới, em sẽ ghi lại những phương án đã cân nhắc và lý do mình lựa chọn. Khi ứng dụng đi vào hoạt động, em muốn đối chiếu kết quả thực tế với dự tính ban đầu để rút kinh nghiệm cho lần thiết kế sau.

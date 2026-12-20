@@ -6,23 +6,25 @@ chapter: false
 pre: " <b> 7. </b> "
 ---
 
-Có hai bài thực hành trong [AWS Cloud Quest](../1-worklog/1.3-week3/) mà em vẫn nhớ vì chúng khiến em suy nghĩ theo hai hướng khác nhau. Với trang thông tin sóng biển, chỉ cần lưu và phục vụ vài tệp tĩnh là đã đáp ứng được nhu cầu. Sang bài thay thế máy chủ gặp sự cố, em lại phải nghĩ xem ai sẽ phát hiện máy hỏng và người dùng sẽ được chuyển sang máy nào.
+Sau ba tháng ở FCAJ, em hiểu rõ hơn vì sao mình muốn theo đuổi lĩnh vực hạ tầng đám mây. Trước đây, khi làm đồ án ở trường, em thường dành phần lớn thời gian để hoàn thiện các chức năng. Bây giờ, mỗi khi mở lại một đồ án cũ, em còn nghĩ đến việc giữ cho ứng dụng hoạt động ổn định nếu có khách hàng sử dụng hằng ngày.
 
-Từ những bài tập nhỏ ấy, em hay nghĩ đến các đồ án mình từng làm ở trường. Nếu ngày mai có khách hàng thật sử dụng ứng dụng mỗi ngày, em sẽ phải thay đổi những gì? Đó cũng là lý do em đặc biệt quan tâm đến cách các doanh nghiệp lớn chuyển đổi và vận hành hệ thống trên AWS.
+Em bắt đầu nghĩ đến điều đó từ những bài thực hành nhỏ trong [AWS Cloud Quest](../1-worklog/1.3-week3/). Với trang thông tin sóng biển, em chỉ cần tìm cách lưu và phục vụ vài tệp tĩnh. Sang bài thay thế máy chủ gặp sự cố, em phải tính đến cách phát hiện lỗi và chuyển người dùng sang một máy khác. Em tò mò muốn biết các doanh nghiệp lớn giải quyết những việc ấy ra sao khi chuyển một hệ thống đang phục vụ khách hàng lên AWS.
 
 ### Từ câu chuyện của doanh nghiệp đến cách em làm đồ án
 
-Ngay trước kỳ thực tập, tại [AWS Cloud and AI Day](../4-eventparticipated/4.1-event1/), em được nghe về quá trình chuyển đổi của Techcombank và cách TCBS đưa AI vào quy trình phát triển phần mềm. Em chú ý đến một chi tiết khá gần với việc làm đồ án nhóm. Khi một người tiếp nhận công việc của người khác, họ có thể tìm lại yêu cầu ban đầu, những quyết định đã thống nhất và phần việc còn dang dở ở đâu?
+Ngay trước kỳ thực tập, tại [AWS Cloud and AI Day](../4-eventparticipated/4.1-event1/), em được nghe về quá trình chuyển đổi của Techcombank và cách TCBS đưa AI vào quy trình phát triển phần mềm. Em nhớ nhất ý tưởng dùng một không gian làm việc chung để người tiếp nhận có thể tìm lại yêu cầu, các quyết định thiết kế và phần việc còn dang dở.
 
-Em thử áp dụng cách viết đặc tả được giới thiệu trong phần trình bày về Kiro, trước hết ở dự án cá nhân, sau đó trong đồ án ở trường. Em ghi lại yêu cầu và một ví dụ về kết quả mong đợi trước khi viết code. Vài ngày sau quay lại, em vẫn nhớ vì sao mình chọn cách làm ấy. Khi làm chung, các bạn cũng có thể góp ý ngay trên cùng một ví dụ trước khi cả nhóm bắt tay vào triển khai.
+Em thử đặt mình vào vị trí người tiếp nhận một cửa hàng trực tuyến đang chuyển lên AWS. Ngoài sơ đồ kiến trúc, em cần biết phần nào có thể chuyển trước mà khách vẫn đặt hàng được. Em cũng cần biết cách nhận ra khi khách gặp trục trặc và lúc nào nên quay lại hệ thống cũ. Chỉ riêng việc có thể phải vận hành song song hai hệ thống trong một thời gian đã khiến em hiểu vì sao kế hoạch chuyển đổi và dự toán chi phí cần đi cùng nhau.
+
+Điều em áp dụng được ngay là cách viết đặc tả được giới thiệu trong phần trình bày về Kiro. Em thử trước ở dự án cá nhân, sau đó trong đồ án ở trường. Trước khi viết code, em ghi lại yêu cầu và một ví dụ về kết quả mong đợi. Vài ngày sau quay lại, em vẫn nhớ vì sao mình chọn cách làm ấy. Khi làm chung, các bạn cũng có thể góp ý trên cùng một ví dụ ngay từ đầu.
 
 ### Những điều em học được khi trao đổi với mọi người
 
-Trong 10 buổi lên văn phòng, em có dịp trao đổi với các anh chị mentor và các bạn ở những trường khác về cách tự học AWS và chia việc khi làm dự án. Những lần trao đổi ấy giúp em nhìn lại cách mình sắp xếp thời gian. Khi tự học, em có thể dành cả buổi để thử một dịch vụ vì tò mò. Khi làm chung, em cần biết bạn nào đang chờ kết quả của mình để ưu tiên phần đó trước.
+Trong 10 buổi lên văn phòng, em có dịp trao đổi với các anh chị mentor và các bạn ở những trường khác về cách học AWS và chia việc trong nhóm. Khi tự học, em thường dành nhiều thời gian tìm hiểu cách làm đầu tiên mình thấy hợp lý. Nghe thêm cách các bạn tiếp cận cùng một vấn đề, em tập giải thích vì sao mình chọn phương án đó và trong hoàn cảnh nào em sẽ chọn cách khác.
 
-Sau phiên về SQS tại [FCAJ Community Day](../4-eventparticipated/4.2-event2/), em thử giải thích vì sao khách có thể đặt hàng thành công mà vẫn chưa nhận được email xác nhận. Từ đó, khi đọc sơ đồ, em tập dừng ở từng bước để hỏi việc gì đã hoàn tất và việc gì còn đang chờ. Hôm ấy em cũng thích nghe chị Khang kể về những lần nhóm phải sửa thiết kế game thẻ bài trước khi có được kiến trúc cuối cùng.
+Sau phiên về SQS tại [FCAJ Community Day](../4-eventparticipated/4.2-event2/), em tập dừng ở mỗi bước trên sơ đồ để xem việc gì đã xong, việc gì còn đang chờ. Em cũng thích nghe chị Khang kể vì sao nhóm phải sửa thiết kế game thẻ bài. Chỉ nhìn sơ đồ cuối cùng thì em khó hình dung được những lần cả nhóm phải cân nhắc lại.
 
-Đến buổi [Cloud Mastery FPT](../4-eventparticipated/4.3-event3/), em nhớ một câu hỏi rất ngắn. Bốn tác vụ, mỗi tác vụ xử lý tối đa 100 yêu cầu mỗi giây, đang cùng phục vụ 300 yêu cầu mỗi giây. Nếu một tác vụ dừng thì sao? Ba tác vụ còn lại vừa đủ sức xử lý, nhưng hệ thống đã hết công suất dự phòng. Từ đó, khi thấy hai Availability Zone trên một sơ đồ AWS, em muốn biết nếu mất một AZ, AZ còn lại có đủ sức gánh toàn bộ lưu lượng vào giờ cao điểm hay không.
+Ở [Cloud Mastery FPT](../4-eventparticipated/4.3-event3/), em nhớ bài toán chia 300 yêu cầu mỗi giây cho bốn tác vụ, mỗi tác vụ xử lý tối đa 100 yêu cầu mỗi giây. Khi một tác vụ dừng, ba tác vụ còn lại vừa đủ sức xử lý nhưng hệ thống đã hết công suất dự phòng. Từ đó, khi thấy hai vùng sẵn sàng (Availability Zone) trên sơ đồ AWS, em muốn biết một vùng có đủ sức gánh toàn bộ lưu lượng vào giờ cao điểm nếu vùng kia gặp sự cố hay không.
 
 ### Mức độ hài lòng và góp ý cho chương trình
 

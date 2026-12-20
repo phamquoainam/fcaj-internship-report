@@ -6,11 +6,11 @@ chapter: false
 pre: " <b> 6. </b> "
 ---
 
-I set myself a goal when I started my internship at AWS. By the end of three months, I wanted to be able to look at a company's infrastructure diagram and explain why its engineers had designed the system that way. If the company needed to serve more customers or reduce operating costs, what would I change? I wanted to be able to answer that question and explain the drawbacks of my own proposal.
+When I started my internship at AWS, I wanted to learn to read a company's infrastructure diagram and explain why its engineers chose that design. I also wanted to understand when to leave a system as it is, when to improve it and how each change might affect costs and the people using it.
 
-In [my first week](../1-worklog/1.1-week1/), I still had to pause at each arrow in a website diagram to work out where a request came from and where it went next. By [week 8](../1-worklog/1.8-week8/), I was using the six pillars of the AWS Well-Architected Framework to review an online shop. I started with a familiar experience for many shoppers. A customer has placed an order, but the screen still says “Processing”. If I had to find out why, where would I start?
+In [my first week](../1-worklog/1.1-week1/), I still had to pause at each arrow in a website diagram to work out where a request came from and where it went next. By [week 8](../1-worklog/1.8-week8/), I was using the six pillars of the AWS Well-Architected Framework to review the architecture of an online shop. I started with a customer who had placed an order but still saw “Processing” on the screen.
 
-This time I could distinguish the moment the system accepted the request from the moment it saved the order. I also knew which metrics could help me tell whether the order was waiting in a queue or the application was taking too long to process it. That was when the individual AWS labs started to come together for me.
+By then I could distinguish the moment the system accepted the request from the moment it saved the order. I also knew which metrics could help me tell whether the order was waiting in a queue or the application was taking too long to process it. That exercise helped me see how the services I had studied separately worked together.
 
 ### My self-evaluation after 12 weeks
 
@@ -27,6 +27,8 @@ This time I could distinguish the moment the system accepted the request from th
 
 ### From understanding a design to recommending a change
 
-I still find it difficult to make a recommendation when several options meet the requirements. [Vĩ's post on cost optimisation](../3-blogsposted/3.3-blog3/) taught me to compare individual costs to see which changes would make a meaningful difference. When I applied that approach to [our team's estimate](../5-workshop/5-cost-optimization/), I found that CloudFront and WAF accounted for $7.18 of the $8.45 monthly total. Switching plans could cut costs considerably, but I would first need to check whether we could keep our protection rules and the detailed logs we rely on for troubleshooting.
+[Vĩ's post on cost optimisation](../3-blogsposted/3.3-blog3/) taught me to look at individual costs to decide where to start. In [our team's estimate](../5-workshop/5-cost-optimization/), CloudFront and WAF accounted for $7.18 of the $8.45 monthly total. Switching plans looked attractive at first. Before recommending a change, though, I would need to check whether the new plan would support our protection rules and give us the log details we rely on for troubleshooting.
 
-For future university and personal projects, I want to write a one-page explanation of each important design decision. I will record the original requirements, two options I considered and why I chose one over the other. Once the application is running, I can compare my assumptions with actual measurements. That is how I want to practise reviewing infrastructure before taking on larger systems.
+**After 12 weeks, I have reached the first part of my goal.** For systems similar in scale to the projects I have worked on, I can explain how the components work together, compare design options and identify areas for improvement. I still need experience using operational data to judge whether the benefits of a change justify the cost and risk to a business.
+
+In my next university and personal projects, I plan to record the options I considered and why I chose one over the others. Once the application is running, I want to compare the results with my expectations and use what I learn in my next design.

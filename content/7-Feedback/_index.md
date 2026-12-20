@@ -6,23 +6,25 @@ chapter: false
 pre: " <b> 7. </b> "
 ---
 
-Two [AWS Cloud Quest](../1-worklog/1.3-week3/) exercises have stayed with me because they made me think about website design in very different ways. A surf conditions page needed little more than a place to store and serve a few static files. In an exercise about replacing a failed server, I had to consider how the system would detect the failure and where it would send users next.
+Three months at FCAJ helped me understand why I want to pursue a career in cloud infrastructure. I used to spend most of my time on university projects getting the features to work. Now, when I open an old project, I also think about what it would take to keep the application running reliably if customers depended on it every day.
 
-Those small exercises often made me think about projects I had built at university. If real customers started relying on one of my applications tomorrow, what would I need to change? That question drew me to the stories of how large companies move their systems to AWS and run them there.
+I started thinking about this during a couple of [AWS Cloud Quest](../1-worklog/1.3-week3/) exercises. A surf conditions page needed little more than a place to store and serve a few static files. In an exercise about replacing a failed server, I had to consider how the system would detect the failure and direct users to another machine. I became curious about how large companies handle these decisions when moving a service that customers already rely on to AWS.
 
 ### What I took from industry talks into my own projects
 
-Just before my internship, I attended [AWS Cloud and AI Day](../4-eventparticipated/4.1-event1/) and heard about Techcombank's transformation and how TCBS was bringing AI into software development. One detail reminded me of working on group assignments. When someone takes over a task, where can they find the original requirements, the decisions the team has made and the work still in progress?
+Just before my internship, I attended [AWS Cloud and AI Day](../4-eventparticipated/4.1-event1/) and heard about Techcombank's transformation and how TCBS was bringing AI into software development. What stayed with me was the idea of keeping requirements, design decisions and unfinished work in one place so that someone else could pick up a task.
 
-I tried the approach to writing specifications that I saw in the Kiro session, first in a personal project and later in university assignments. Before writing code, I wrote down the requirement and an example of the expected result. When I came back a few days later, I could still remember why I had chosen that approach. In a group, we could all comment on the same example before starting implementation.
+I imagined taking over an online shop partway through a move to AWS. Beyond the architecture diagram, I would need to know which components could move first while customers continued to place orders. I would also need to know how to spot problems affecting customers and when to switch back to the old system. Thinking about the possibility of running both systems for a while helped me understand why the migration plan and the cost estimate belong together.
+
+One idea I could use straight away was the approach to writing specifications I saw in the Kiro session. I tried it first on a personal project and then on university assignments. Before writing code, I wrote down the requirement and an example of the expected result. When I came back a few days later, I could still remember why I had chosen that approach. In a group, we could all comment on the same example from the start.
 
 ### What I learned from talking to others
 
-During my 10 sessions at the office, I talked with mentors and students from other universities about studying AWS independently and dividing up project work. Those conversations made me reconsider how I plan my time. On my own, I might spend an entire afternoon exploring a service out of curiosity. In a team, I need to know who is waiting for my work so I can prioritise what they need.
+During my 10 sessions at the office, I talked with mentors and students from other universities about studying AWS and dividing up project work. When studying alone, I tend to spend a lot of time exploring the first approach that makes sense to me. Hearing how others approached the same problem helped me practise explaining why I had chosen a particular solution and when I would choose a different one.
 
-After the SQS session at [FCAJ Community Day](../4-eventparticipated/4.2-event2/), I tried to explain why a customer might place an order successfully and still be waiting for a confirmation email. I began pausing at each step in a diagram to ask what had finished and what was still pending. I also enjoyed hearing Khang describe the changes her team made to their card game before settling on its final architecture.
+After the SQS session at [FCAJ Community Day](../4-eventparticipated/4.2-event2/), I began pausing at each step in a diagram to ask what had finished and what was still pending. I also enjoyed hearing Khang describe the changes her team made to their card game. I would have missed that part of the story from the final diagram alone.
 
-I remember a short question from [Cloud Mastery FPT](../4-eventparticipated/4.3-event3/). Four tasks, each capable of handling up to 100 requests per second, are serving 300 requests per second between them. What happens if one stops? The remaining three can just manage the load, but they have no capacity to spare. Now, when I see two Availability Zones on an AWS diagram, I want to know whether one could handle all the traffic at peak hours if the other went down.
+I remember a problem from [Cloud Mastery FPT](../4-eventparticipated/4.3-event3/). Four tasks, each capable of handling up to 100 requests per second, were serving 300 requests per second between them. If one stopped, the other three could just manage the load, but they had no capacity to spare. Now, when I see two Availability Zones on an AWS diagram, I want to know whether one could handle all the traffic at peak hours if the other went down.
 
 ### How I feel about FCAJ and what I would improve
 
