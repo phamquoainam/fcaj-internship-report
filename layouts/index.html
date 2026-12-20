@@ -23,7 +23,6 @@
       <div><dt>{{ cond $vi "Vị trí" "Position" }}</dt> <dd>{{ .Params.position }}</dd></div>
       <div><dt>{{ cond $vi "Người hướng dẫn" "Supervisor" }}</dt> <dd>{{ $student.supervisor }}</dd></div>
       <div><dt>{{ cond $vi "Thời gian thực tập" "Internship dates" }}</dt> <dd>{{ time.Format $format $student.start }} – {{ time.Format $format $student.end }}</dd></div>
-      <div><dt>{{ cond $vi "Workshop OmniInbox" "OmniInbox Workshop" }}</dt> <dd>{{ time.Format $format $student.workshop_start }} – {{ time.Format $format $student.workshop_end }}</dd></div>
     </dl>
   </section>
   <img class="student-photo" src="{{ $photo.RelPermalink }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}"
