@@ -1,125 +1,103 @@
 ---
 title: "Event 2"
-date: 2024-01-01
-weight: 1
+date: 2026-10-31
+weight: 2
 chapter: false
 pre: " <b> 4.2. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+# FCAJ Community Day
 
-# Bài thu hoạch “GenAI-powered App-DB Modernization workshop”
+| Thông tin | Chi tiết |
+| --- | --- |
+| Thời gian | Thứ Bảy, 31/10/2026, từ 09:00 đến 12:00 |
+| Địa điểm | Tầng 26, Bitexco Financial Tower, số 2 Hải Triều, TP.HCM |
+| Hình thức | Trực tiếp |
+| Vai trò | Người tham dự |
+| Chương trình | AWS First Cloud AI Journey (FCAJ) |
 
-### Mục Đích Của Sự Kiện
+![Em check-in tại phòng tổ chức FCAJ Community Day](/images/4-EventParticipated/4.2-Event2/check-in.jpg)
 
-- Chia sẻ best practices trong thiết kế ứng dụng hiện đại
-- Giới thiệu phương pháp DDD và event-driven architecture
-- Hướng dẫn lựa chọn compute services phù hợp
-- Giới thiệu công cụ AI hỗ trợ development lifecycle
+*Em tại phòng tổ chức FCAJ Community Day ở tầng 26, Bitexco Financial Tower.*
 
-### Danh Sách Diễn Giả
+### Mục đích của sự kiện
 
-- **Jignesh Shah** - Director, Open Source Databases
-- **Erica Liu** - Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** - Assc. Specialist SA, Serverless Amazon Web Services
+FCAJ Community Day là dịp để sinh viên nghe các anh chị trong ngành chia sẻ cách xây dựng phần mềm và kinh nghiệm thực tập trên AWS. Trong tuần diễn ra sự kiện, em vừa học về CloudFront và DynamoDB. Em muốn biết khi ghép các dịch vụ lại thành một ứng dụng, người thiết kế dựa vào đâu để chọn cách xử lý từng yêu cầu.
 
-### Nội Dung Nổi Bật
+### Diễn giả và chương trình
 
-#### Đưa ra các ảnh hưởng tiêu cực của kiến trúc ứng dụng cũ
+Theo [poster của sự kiện](https://images.lumacdn.com/uploads/9m/678b9d60-af26-4a8e-b1c4-79934f7821d7.png), sáu diễn giả gồm **Thinh Nguyen** (STYL Solutions), **Henry Duc Bui** (CloudThinker), **Hung Tran** (NAB) cùng **Dao Luong**, **Khang Duong** và **Tuan Tran** (FCAJ).
 
-- Thời gian release sản phẩm lâu → Mất doanh thu/bỏ lỡ cơ hội
-- Hoạt động kém hiệu quả → Mất năng suất, tốn kém chi phí
-- Không tuân thủ các quy định về bảo mật → Mất an ninh, uy tín
+| Thời gian | Nội dung theo [chương trình trên Luma](https://luma.com/1izeyind) |
+| --- | --- |
+| 09:00–09:25 | Kinh nghiệm xây dựng quy trình phát triển phần mềm với AI tại CloudThinker |
+| 09:30–09:55 | Sinh viên cần chuẩn bị gì để làm việc trong lĩnh vực điện toán đám mây? |
+| 10:00–10:25 | AWS Lambda Web Functions và kiến trúc web serverless |
+| 10:30–11:00 | Xây dựng hệ thống bất đồng bộ với Amazon SQS |
+| 11:00–11:25 | Hành trình ba tháng thực tập AWS |
+| 11:30–12:00 | Bắt đầu và duy trì thói quen đóng góp cho dự án mã nguồn mở |
 
-#### Chuyển đổi sang kiến trúc ứng dụng mới - Microservice Architecture
+### Nội dung nổi bật
 
-Chuyển đổi thành hệ thống modular – từng chức năng là một **dịch vụ độc lập** giao tiếp với nhau qua **sự kiện** với 3 trụ cột cốt lõi:
+#### Cả nhóm xem gì trước khi bắt đầu viết code?
 
-- **Queue Management**: Xử lý tác vụ bất đồng bộ
-- **Caching Strategy:** Tối ưu performance
-- **Message Handling:** Giao tiếp linh hoạt giữa services
+Ở phiên mở đầu, anh Henry Duc Bui chia sẻ kinh nghiệm của đội ngũ CloudThinker khi áp dụng AI vào phát triển phần mềm. Chi tiết em nhớ nhất trên slide *Talk first, code last* là một trang HTML.
 
-#### Domain-Driven Design (DDD)
+![Slide Talk first, code last với bốn bước Talk, Decide, Ticket và Build](/images/4-EventParticipated/4.2-Event2/talk-first.jpg)
 
-- **Phương pháp 4 bước**: Xác định domain events → sắp xếp timeline → identify actors → xác định bounded contexts
-- **Case study bookstore**: Minh họa cách áp dụng DDD thực tế
-- **Context mapping**: 7 patterns tích hợp bounded contexts
+*Nhóm thảo luận với AI agent, xem lại phương án trên một trang HTML, tạo ticket cho phần đã thống nhất rồi mới triển khai.*
 
-#### Event-Driven Architecture
+Ở sự kiện trước, em đã được nghe về cách viết đặc tả với Kiro. Lần này em hình dung rõ hơn cách cả nhóm cùng xem xét một ý tưởng. Nếu hai người hiểu khác nhau về cách một tính năng hoạt động, nhìn vào cùng một phương án và chỉ ra chỗ cần sửa sẽ dễ hơn nhiều so với việc đọc lại từng đoạn trao đổi với AI.
 
-- **3 patterns tích hợp**: Publish/Subscribe, Point-to-point, Streaming
-- **Lợi ích**: Loose coupling, scalability, resilience
-- **So sánh sync vs async**: Hiểu rõ trade-offs (sự đánh đổi)
+#### Một môi trường Lambda có thể xử lý bao nhiêu yêu cầu?
 
-#### Compute Evolution
+Con số **128** trên slide lúc đầu khiến em thắc mắc vì em đã quen với cách tính một môi trường Lambda xử lý một yêu cầu tại một thời điểm. Khi đối chiếu [tài liệu Lambda Web Functions](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-revisions.html), em hiểu 128 là mức tối đa có thể cấu hình cho số yêu cầu HTTP đồng thời trong **một môi trường Web Function**. Mức mặc định là 64.
 
-- **Shared Responsibility Model**: Từ EC2 → ECS → Fargate → Lambda
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value
-- **Functions vs Containers**: Criteria lựa chọn phù hợp
+![Slide về xử lý đồng thời và CloudFront Origin Access Control](/images/4-EventParticipated/4.2-Event2/lambda.jpg)
 
-#### Amazon Q Developer
+*Hai nội dung được đặt cạnh nhau trong phần trình bày về Lambda Web Functions và bảo vệ đường truy cập vào ứng dụng.*
 
-- **SDLC automation**: Từ planning đến maintenance
-- **Code transformation**: Java upgrade, .NET modernization
-- **AWS Transform agents**: VMware, Mainframe, .NET migration
+Phần **Origin Access Control (OAC)** gợi em nhớ đến bài CloudFront với S3 vừa học trong tuần. Với Lambda Function URL, em cũng cần đặt câu hỏi tương tự. Nếu đã đưa CloudFront ra trước ứng dụng, người dùng có thể bỏ qua CloudFront và gọi thẳng URL gốc hay không? Để giới hạn đường truy cập này, cần cấu hình xác thực IAM cho Function URL và dùng OAC để CloudFront ký yêu cầu, đồng thời giới hạn quyền gọi hàm cho distribution đã chọn.
 
-### Những Gì Học Được
+#### Một tin đã vào hàng đợi thì đã xử lý xong chưa?
 
-#### Tư Duy Thiết Kế
+![Phiên Amazon SQS về xây dựng hệ thống bất đồng bộ](/images/4-EventParticipated/4.2-Event2/sqs.jpg)
 
-- **Business-first approach**: Luôn bắt đầu từ business domain, không phải technology
-- **Ubiquitous language**: Importance của common vocabulary giữa business và tech teams
-- **Bounded contexts**: Cách identify và manage complexity trong large systems
+*Phần chia sẻ về Amazon SQS và cách tách bên gửi khỏi bên xử lý.*
 
-#### Kiến Trúc Kỹ Thuật
+Em lấy ví dụ một ứng dụng gửi email xác nhận sau khi tạo đơn hàng. Trang đặt hàng có thể báo tạo đơn thành công trong lúc yêu cầu gửi email vẫn nằm trong SQS. Nếu khách chưa nhận được email, chỉ kiểm tra kết quả tạo đơn thì chưa biết lỗi nằm ở đâu.
 
-- **Event storming technique**: Phương pháp thực tế để mô hình hóa quy trình kinh doanh
-- Sử dụng **Event-driven communication** thay vì synchronous calls
-- **Integration patterns**: Hiểu khi nào dùng sync, async, pub/sub, streaming
-- **Compute spectrum**: Criteria chọn từ VM → containers → serverless
+Điểm em muốn tìm hiểu thêm là trường hợp email đã gửi đi nhưng tiến trình xử lý dừng trước khi xóa tin khỏi hàng đợi. Khi hết *visibility timeout*, tin có thể xuất hiện trở lại. Nếu cứ nhận được tin là gửi, khách có thể nhận hai email cho cùng một đơn. Ví dụ này giúp em hiểu vì sao bên xử lý cần nhận ra công việc đã hoàn tất khi gặp lại cùng một yêu cầu.
 
-#### Chiến Lược Hiện Đại Hóa
+### Những gì em học được
 
-- **Phased approach**: Không rush, phải có roadmap rõ ràng
-- **7Rs framework**: Nhiều con đường khác nhau tùy thuộc vào đặc điểm của mỗi ứng dụng
-- **ROI measurement**: Cost reduction + business agility
+Trước đây, khi xem một sơ đồ kiến trúc, em hay tập trung vào tên dịch vụ. Sau phiên SQS, em thử dừng ở từng mũi tên và tự hỏi bên nhận đã làm xong việc gì, bước nào còn đang chờ và nếu phải thực hiện lại thì điều gì có thể xảy ra. Cách đọc này giúp em hiểu rõ hơn trách nhiệm của từng thành phần.
 
-### Ứng Dụng Vào Công Việc
+### Ứng dụng vào công việc
 
-- **Áp dụng DDD** cho project hiện tại: Event storming sessions với business team
-- **Refactor microservices**: Sử dụng bounded contexts để identify service boundaries
-- **Implement event-driven patterns**: Thay thế một số sync calls bằng async messaging
-- **Serverless adoption**: Pilot AWS Lambda cho một số use cases phù hợp
-- **Try Amazon Q Developer**: Integrate vào development workflow để boost productivity
+Khi làm các đồ án có dùng AI, em áp dụng cách viết đặc tả đã tìm hiểu từ trước. Ví dụ trang HTML của CloudThinker gợi cho em một cách trao đổi với các bạn trong nhóm khi yêu cầu còn mơ hồ. Với phần giao diện, em có thể dùng một bản mẫu đơn giản. Với API, em có thể đưa ra một cặp yêu cầu và phản hồi mẫu để cả nhóm thống nhất ý nghĩa của kết quả trả về.
 
-### Trải nghiệm trong event
+Sau đó, khi làm backend cho OmniInbox, em gặp đúng câu hỏi về hàng đợi. Webhook trả về `QUEUED` khi SQS đã nhận tin. Để xác nhận tin đến được màn hình nhân viên, em còn phải đối chiếu mã tin trong lịch sử với nội dung trên Portal.
 
-Tham gia workshop **“GenAI-powered App-DB Modernization”** là một trải nghiệm rất bổ ích, giúp tôi có cái nhìn toàn diện về cách hiện đại hóa ứng dụng và cơ sở dữ liệu bằng các phương pháp và công cụ hiện đại. Một số trải nghiệm nổi bật:
+### Trải nghiệm tại sự kiện
 
-#### Học hỏi từ các diễn giả có chuyên môn cao
-- Các diễn giả đến từ AWS và các tổ chức công nghệ lớn đã chia sẻ **best practices** trong thiết kế ứng dụng hiện đại.
-- Qua các case study thực tế, tôi hiểu rõ hơn cách áp dụng **Domain-Driven Design (DDD)** và **Event-Driven Architecture** vào các project lớn.
+![Màn hình Deck Builder trong dự án game thẻ bài của chị Khang Duong và nhóm](/images/4-EventParticipated/4.2-Event2/demo.jpg)
 
-#### Trải nghiệm kỹ thuật thực tế
-- Tham gia các phiên trình bày về **event storming** giúp tôi hình dung cách **mô hình hóa quy trình kinh doanh** thành các domain events.
-- Học cách **phân tách microservices** và xác định **bounded contexts** để quản lý sự phức tạp của hệ thống lớn.
-- Hiểu rõ trade-offs giữa **synchronous và asynchronous communication** cũng như các pattern tích hợp như **pub/sub, point-to-point, streaming**.
+*Chị Khang Duong giới thiệu tính năng chọn thẻ để xây dựng bộ bài.*
 
-#### Ứng dụng công cụ hiện đại
-- Trực tiếp tìm hiểu về **Amazon Q Developer**, công cụ AI hỗ trợ SDLC từ lập kế hoạch đến maintenance.
-- Học cách **tự động hóa code transformation** và pilot serverless với **AWS Lambda**, từ đó nâng cao năng suất phát triển.
+Em đặc biệt ấn tượng với dự án game thẻ bài của **chị Khang Duong và nhóm**. Lúc xem demo, em chú ý ngay đến đồ họa của từng lá bài và cách nhóm bố trí màn hình chọn thẻ. Đến phần chị giải thích kiến trúc hệ thống, em mới hình dung được các thành phần phía sau phối hợp với nhau như thế nào.
 
-#### Kết nối và trao đổi
-- Workshop tạo cơ hội trao đổi trực tiếp với các chuyên gia, đồng nghiệp và team business, giúp **nâng cao ngôn ngữ chung (ubiquitous language)** giữa business và tech.
-- Qua các ví dụ thực tế, tôi nhận ra tầm quan trọng của **business-first approach**, luôn bắt đầu từ nhu cầu kinh doanh thay vì chỉ tập trung vào công nghệ.
+Điều em nhớ nhất là chị kể lại những khó khăn mà nhóm gặp trong quá trình làm game và cách cả nhóm tìm ra giải pháp hiệu quả hơn. Nếu chỉ xem sơ đồ kiến trúc cuối cùng, có lẽ em khó hình dung được vì sao nhóm lại chọn cách làm đó.
 
-#### Bài học rút ra
-- Việc áp dụng DDD và event-driven patterns giúp giảm **coupling**, tăng **scalability** và **resilience** cho hệ thống.
-- Chiến lược hiện đại hóa cần **phased approach** và đo lường **ROI**, không nên vội vàng chuyển đổi toàn bộ hệ thống.
-- Các công cụ AI như Amazon Q Developer có thể **boost productivity** nếu được tích hợp vào workflow phát triển hiện tại.
+![Thư xác nhận đăng ký FCAJ Community Day ngày 31/10/2026](/images/4-EventParticipated/4.2-Event2/confirmation.webp)
 
-#### Một số hình ảnh khi tham gia sự kiện
-* Thêm các hình ảnh của các bạn tại đây
-> Tổng thể, sự kiện không chỉ cung cấp kiến thức kỹ thuật mà còn giúp tôi thay đổi cách tư duy về thiết kế ứng dụng, hiện đại hóa hệ thống và phối hợp hiệu quả hơn giữa các team.
+*Thư xác nhận đăng ký của FCAJ ghi thời gian và địa điểm tổ chức.*
+
+### Tài liệu tham khảo
+
+- [FCAJ Community Day · Luma](https://luma.com/1izeyind)
+- [Henry Duc Bui · Lessons Learned from Building Software Factories](https://vn.linkedin.com/posts/bmd1905_trong-su%E1%BB%91t-6-th%C3%A1ng-qua-team-cloudthinker-activity-7521451084012417024-iN26)
+- [AWS Lambda · Web Functions](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-env-lifecycle.html)
+- [Amazon CloudFront · Origin Access Control for Lambda function URLs](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-lambda.html)
+- [Amazon SQS · Visibility timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html)
+- [AWS Lambda · Using Lambda with Amazon SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html)

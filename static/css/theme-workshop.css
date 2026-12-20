@@ -317,3 +317,25 @@ body[data-url*="/1-worklog/"] #body-inner > table:first-of-type td:is(:nth-child
 .contribution-links a:first-child { font-weight: bold; }
 .nam-contribution img { max-width: 100%; height: auto; }
 .nam-contribution td:first-child code { white-space: nowrap; }
+
+/* Event photos and their captions share the same column in both languages. */
+body[data-url*="/4-eventparticipated/"] #body-inner {
+  overflow-wrap: anywhere;
+}
+body[data-url*="/4-eventparticipated/"] #body-inner img {
+  max-width: 100%;
+  max-height: 75vh;
+  height: auto;
+  width: auto;
+  margin: 1.5rem auto .5rem;
+}
+body[data-url*="/4-eventparticipated/"] #body-inner p:has(> img) + p > em:only-child {
+  display: block;
+  text-align: center;
+  font-size: .95rem;
+  color: #46596b;
+  margin-bottom: 1.75rem;
+}
+body[data-url*="/4-eventparticipated/"] #body-inner td {
+  vertical-align: top;
+}

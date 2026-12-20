@@ -1,46 +1,31 @@
 ---
-title: "Các events đã tham gia"
-date: 2024-01-01
+title: "Các sự kiện đã tham gia"
+date: 2026-12-12
 weight: 4
 chapter: false
 pre: " <b> 4. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+### [Event 1 · AWS Cloud and AI Day Hanoi – Watch Party tại TP.HCM](4.1-event1/)
 
-> Trong phần này, các bạn cần liệt kê và mô tả chi tiết các sự kiện (event) mà mình đã tham gia trong suốt quá trình thực tập hoặc làm việc. 
-> 
-> Mỗi sự kiện nên được trình bày theo định dạng Event 1, Event 2, Event 3…, kèm theo các thông tin:
-> * Tên sự kiện
-> * Thời gian tổ chức
-> * Địa điểm (nếu có)
-> * Vai trò của bạn trong sự kiện (người tham dự, hỗ trợ tổ chức, diễn giả, v.v.)
-> * Mô tả ngắn gọn nội dung và hoạt động chính trong sự kiện
-> * Kết quả hoặc giá trị đạt được (bài học, kỹ năng mới, đóng góp cho nhóm/dự án)
-> * Việc liệt kê này giúp thể hiện rõ sự tham gia thực tế của bạn, cũng như các kỹ năng mềm và kinh nghiệm bạn đã tích lũy qua từng sự kiện.
+- **Thời gian** · 08:00–17:00, ngày 29/09/2026.
+- **Địa điểm** · Văn phòng AWS Việt Nam, tầng 26, số 2 Hải Triều, Quận 1, TP.HCM.
+- **Vai trò** · Người tham dự tại điểm cầu TP.HCM, theo dõi chương trình phát trực tiếp từ Hà Nội.
 
+Em tìm hiểu cách Techcombank và TCBS đưa AI vào công việc, cách viết đặc tả với Kiro và cách đánh giá một ứng dụng AI từ góc nhìn của người dùng. Sau sự kiện, em tìm hiểu sâu hơn về Spec-driven Development và áp dụng cách làm này trong các đồ án cá nhân, đồ án trên trường và dự án thực tập.
 
-Trong quá trình thực tập, em đã tham gia 2 events, với mỗi event là một trải nghiệm đáng nhớ với những kiến thức mới, hay và bổ ích, cùng với đó là nhứng món quà và những khoảnh khắc rất tuyệt vời.
+### [Event 2 · FCAJ Community Day](4.2-event2/)
 
-### [Event 1](4.1-event1/)
-&emsp;**Tên sự kiện:** GenAI-powered App-DB Modernization workshop
+- **Thời gian** · 09:00–12:00, ngày 31/10/2026.
+- **Địa điểm** · Tầng 26, Bitexco Financial Tower, số 2 Hải Triều, TP.HCM.
+- **Vai trò** · Người tham dự trực tiếp.
 
-&emsp;**Thời gian:** 09:00 ngày 13/08/2025
+Ngoài các phiên về AI, Lambda Web Functions và Amazon SQS, em đặc biệt ấn tượng với cách chị Khang Duong kể lại quá trình nhóm điều chỉnh kiến trúc cho dự án game thẻ bài.
 
-&emsp;**Địa điểm:** Tầng 26, tòa nhà Bitexco, số 02 đường Hải Triều, phường Sài Gòn, thành phố Hồ Chí Minh
+### [Event 3 · Cloud Mastery FPT](4.3-event3/)
 
-&emsp;**Vai trò trong sự kiện:** Người tham dự 
+- **Thời gian** · 09:00–12:00, thứ Bảy, 12/12/2026.
+- **Địa điểm** · Văn phòng AWS, TP.HCM.
+- **Vai trò** · Người tham dự trực tiếp.
 
-
-
-### [Event 2](4.2-event2/)
-&emsp;**Tên sự kiện:** GenAI-powered App-DB Modernization workshop
-
-&emsp;**Thời gian:** 09:00 ngày 13/08/2025
-
-&emsp;**Địa điểm:** Tầng 26, tòa nhà Bitexco, số 02 đường Hải Triều, phường Sài Gòn, thành phố Hồ Chí Minh
-
-&emsp;**Vai trò trong sự kiện:** Người tham dự 
-
+Em tìm hiểu cách triển khai phiên bản mới an toàn, kiểm tra khả năng phục hồi và kết nối các VPC. Phần em nhớ nhất là minigame “Sập hay Sống?”, khi mọi người phải dự đoán hệ thống còn chịu được bao nhiêu tải sau một sự cố.

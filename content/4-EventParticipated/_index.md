@@ -1,44 +1,31 @@
 ---
 title: "Events Participated"
-date: 2024-01-01
+date: 2026-12-12
 weight: 4
 chapter: false
 pre: " <b> 4. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy it verbatim** for your report, including this warning.
-{{% /notice %}}
+### [Event 1 · AWS Cloud and AI Day Hanoi – Ho Chi Minh City Watch Party](4.1-event1/)
 
-> In this section, you should list and describe in detail the events you have participated in during your internship or work experience.  
-> 
-> Each event should be presented in the format Event 1, Event 2, Event 3…, along with the following details:
-> * Event name
-> * Date and time
-> * Location (if applicable)
-> * Your role in the event (attendee, event support, speaker, etc.)
-> * A brief description of the event’s content and main activities
-> * Outcomes or value gained (lessons learned, new skills, contribution to the team/project)
-> * This listing helps demonstrate your actual participation as well as the soft skills and experience you have gained from each event.
+- **Date and time** · 29 September 2026, 08:00–17:00 ICT.
+- **Venue** · AWS Vietnam office, 26th floor, 2 Hai Trieu Street, District 1, Ho Chi Minh City.
+- **Role** · Attendee at the Ho Chi Minh City venue, watching the live stream from Hanoi.
 
-During my internship, I participated in two events. Each one was a memorable experience that provided new, interesting, and useful knowledge, along with gifts and wonderful moments.
+I learned how Techcombank and TCBS brought AI into their work, how to write specifications in Kiro and how to evaluate an AI application from a user’s perspective. After the event, I explored spec-driven development further and applied it to personal projects, university coursework and my internship project.
 
-### [Event 1](4.1-event1/)  
-&emsp;**Event Name:** GenAI-powered App-DB Modernization workshop  
+### [Event 2 · FCAJ Community Day](4.2-event2/)
 
-&emsp;**Date & Time:** 09:00, August 13, 2025  
+- **Date and time** · 31 October 2026, 09:00–12:00 ICT.
+- **Venue** · 26th floor, Bitexco Financial Tower, 2 Hai Trieu Street, Ho Chi Minh City.
+- **Role** · In-person attendee.
 
-&emsp;**Location:** 26th Floor, Bitexco Tower, 02 Hai Trieu Street, Saigon Ward, Ho Chi Minh City  
+Alongside the sessions on AI, Lambda Web Functions and Amazon SQS, I particularly enjoyed hearing Khang Duong explain how her team refined the architecture of their card game.
 
-&emsp;**Role:** Attendee  
+### [Event 3 · Cloud Mastery FPT](4.3-event3/)
 
----
+- **Date and time** · Saturday, 12 December 2026, 09:00–12:00 ICT.
+- **Venue** · AWS office, Ho Chi Minh City.
+- **Role** · In-person attendee.
 
-### [Event 2](4.2-event2/)  
-&emsp;**Event Name:** GenAI-powered App-DB Modernization workshop  
-
-&emsp;**Date & Time:** 09:00, August 13, 2025  
-
-&emsp;**Location:** 26th Floor, Bitexco Tower, 02 Hai Trieu Street, Saigon Ward, Ho Chi Minh City  
-
-&emsp;**Role:** Attendee  
+I learned about safer deployments, recovery testing and VPC connectivity. My favourite part was the closing minigame, where players predicted how much traffic a system could handle after a failure.

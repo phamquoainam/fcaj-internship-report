@@ -1,126 +1,119 @@
 ---
 title: "Event 1"
-date: 2024-01-01
+date: 2026-09-29
 weight: 1
 chapter: false
 pre: " <b> 4.1. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy it verbatim** into your report, including this warning.
-{{% /notice %}}
+# AWS Cloud and AI Day Hanoi – Ho Chi Minh City Watch Party
 
-# Summary Report: “GenAI-powered App-DB Modernization workshop”
+| Event details | Information |
+| --- | --- |
+| Date and time | Tuesday, 29 September 2026, 08:00–17:00 ICT |
+| Venue | Amazon Web Services Vietnam, 26th floor, 2 Hai Trieu Street, District 1, Ho Chi Minh City |
+| Format | I attended in person at the AWS office in Ho Chi Minh City and watched sessions streamed live from Hanoi. |
+| Role | Attendee |
+| Organiser | Amazon Web Services (AWS) |
 
-### Event Objectives
+![Checking in with my Nam Pham attendee badge at the Ho Chi Minh City Watch Party](/images/4-EventParticipated/4.1-Event1/check-in.jpg)
 
-- Share best practices in modern application design
-- Introduce Domain-Driven Design (DDD) and event-driven architecture
-- Provide guidance on selecting the right compute services
-- Present AI tools to support the development lifecycle
+*My check-in photo with my AWS Cloud and AI Day Hanoi badge at the Ho Chi Minh City venue.*
 
-### Speakers
+### Event objectives
 
-- **Jignesh Shah** – Director, Open Source Databases
-- **Erica Liu** – Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** – Assc. Specialist SA, Serverless Amazon Web Services
+I wanted to understand how a team reviews AI-generated changes to a system that people already depend on. At the Watch Party, I heard from companies changing the way they work and from engineers responsible for the changes that reach production.
 
-### Key Highlights
+### Speakers and programme
 
-#### Identifying the drawbacks of legacy application architecture
+Three speakers on the AWS keynote programme stood out to me. They were **Dr Jens Lottner** (CEO, Techcombank), **Mai Le** (Director of Product Management, Katalon) and **Dr Werner Vogels** (CTO, Amazon).
 
-- Long product release cycles → Lost revenue/missed opportunities  
-- Inefficient operations → Reduced productivity, higher costs  
-- Non-compliance with security regulations → Security breaches, loss of reputation  
+The keynote began at 09:00. The [official AWS agenda](https://aws.amazon.com/events/cloud-day-hanoi/agenda/) lists **Building software like never before with agentic AI** at 11:00 under **DVT205** for the Ho Chi Minh City Watch Party. The afternoon sessions resumed at 13:10 and 15:20.
 
-#### Transitioning to modern application architecture – Microservices
+![The Ho Chi Minh City Watch Party room during the introduction of Mai Le from Katalon](/images/4-EventParticipated/4.1-Event1/watch-party.jpg)
 
-Migrating to a modular system — each function is an **independent service** communicating via **events**, built on three core pillars:
+*The screen at the AWS office in Ho Chi Minh City as the programme introduced Mai Le.*
 
-- **Queue Management**: Handle asynchronous tasks  
-- **Caching Strategy**: Optimize performance  
-- **Message Handling**: Flexible inter-service communication  
+### Highlights
 
-#### Domain-Driven Design (DDD)
+#### How Techcombank and TCBS brought AI into their work
 
-- **Four-step method**: Identify domain events → arrange timeline → identify actors → define bounded contexts  
-- **Bookstore case study**: Demonstrates real-world DDD application  
-- **Context mapping**: 7 patterns for integrating bounded contexts  
+The keynote story that stayed with me was **Techcombank’s** transformation. When studying with ChatGPT, I usually focused on one AWS question or a piece of code I was stuck on. Listening to the bank’s experience made me wonder how people using AI on the same system could agree on what a correct result should look like.
 
-#### Event-Driven Architecture
+The session on **Techcom Securities (TCBS)** and its move from sprints towards AI-native delivery gave me a concrete example. I wrote down *one standard workspace for every task*. For me, the benefit is that someone taking over a task can find the requirements, design decisions and unfinished work without reconstructing a long conversation with an AI assistant.
 
-- **3 integration patterns**: Publish/Subscribe, Point-to-point, Streaming  
-- **Benefits**: Loose coupling, scalability, resilience  
-- **Sync vs async comparison**: Understanding the trade-offs  
+[Amazon’s account of the TCBS rollout](https://www.aboutamazon.sg/news/aws/vietnam-is-transforming-its-ai-ambitions-into-business-impact) reports that more than 460 employees used Kiro. At that scale, I can see why a consistent way of describing work matters.
 
-#### Compute Evolution
+#### From requirements to tests with Kiro
 
-- **Shared Responsibility Model**: EC2 → ECS → Fargate → Lambda  
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value  
-- **Functions vs Containers**: Criteria for appropriate choice  
+![Slide comparing the traditional software development lifecycle with AI-DLC](/images/4-EventParticipated/4.1-Event1/ai-dlc.jpg)
 
-#### Amazon Q Developer
+*A slide I photographed during the technical session on the move from SDLC to AI-DLC.*
 
-- **SDLC automation**: From planning to maintenance  
-- **Code transformation**: Java upgrade, .NET modernization  
-- **AWS Transform agents**: VMware, Mainframe, .NET migration  
+What interested me about **AI-DLC** was where engineers still need to make decisions. The approach I most wanted to try was **spec-driven development** in Kiro. I came away with three questions for a new feature.
 
-### Key Takeaways
+| Step | Question |
+| --- | --- |
+| Requirements | What does the user expect, and which cases are easy to miss? |
+| Design | Where does the data go, when is it saved and what happens if the write fails? |
+| Tasks | How can I break up the change so each part can be checked separately? |
 
-#### Design Mindset
+I liked the idea of a specification as an agreement between the developer and the agent about expected behaviour. **Steering** records project conventions. **Hooks** can trigger routine work such as running tests after a file changes. **Property-based testing** asks me to identify what must hold across many inputs, including combinations I might miss when writing individual examples.
 
-- **Business-first approach**: Always start from the business domain, not the technology  
-- **Ubiquitous language**: Importance of a shared vocabulary between business and tech teams  
-- **Bounded contexts**: Identifying and managing complexity in large systems  
+The discussion of common mistakes also felt familiar. When I find myself repeatedly rewriting a prompt, I may have given the agent too much work at once. I find the result easier to check when I limit the task to one function or flow, provide examples from the existing codebase and request tests for the change.
 
-#### Technical Architecture
+#### From Lambda infrastructure to chatbot quality
 
-- **Event storming technique**: Practical method for modeling business processes  
-- Use **event-driven communication** instead of synchronous calls  
-- **Integration patterns**: When to use sync, async, pub/sub, streaming  
-- **Compute spectrum**: Criteria for choosing between VM, containers, and serverless  
+![Firecracker slide illustrating isolated microVMs](/images/4-EventParticipated/4.1-Event1/firecracker.jpg)
 
-#### Modernization Strategy
+*The presentation on Firecracker, resource utilisation and isolation between execution environments.*
 
-- **Phased approach**: No rushing — follow a clear roadmap  
-- **7Rs framework**: Multiple modernization paths depending on the application  
-- **ROI measurement**: Cost reduction + business agility  
+The discussion of Lambda and Firecracker drew my attention to the time spent initialising an execution environment. When reading latency measurements, I need to distinguish invocations that include initialisation from those that reuse an existing environment. This helped me interpret Lambda measurements later in the project.
 
-### Applying to Work
+The monitoring example I remember most clearly was a chatbot called **Bruce**. Latency, errors, traffic and saturation all looked healthy, yet users did not want to talk to Bruce. A fast HTTP 200 response can still leave someone with the same problem they started with.
 
-- **Apply DDD** to current projects: Event storming sessions with business teams  
-- **Refactor microservices**: Use bounded contexts to define service boundaries  
-- **Implement event-driven patterns**: Replace some sync calls with async messaging  
-- **Adopt serverless**: Pilot AWS Lambda for suitable use cases  
-- **Try Amazon Q Developer**: Integrate into the dev workflow to boost productivity  
+I added three questions to my notes for evaluating AI applications.
 
-### Event Experience
+- **Quality.** Did the answer resolve the issue, or did the customer have to ask the same question again?
+- **Safety.** Did the answer disclose anything the user was not authorised to see?
+- **Cost.** How many tokens did it take to resolve one request? Could longer conversation histories drive up costs even with the same number of users?
 
-Attending the **“GenAI-powered App-DB Modernization”** workshop was extremely valuable, giving me a comprehensive view of modernizing applications and databases using advanced methods and tools. Key experiences included:
+#### Limiting what an AI agent can do
 
-#### Learning from highly skilled speakers
-- Experts from AWS and major tech organizations shared **best practices** in modern application design.  
-- Through real-world case studies, I gained a deeper understanding of applying **DDD** and **Event-Driven Architecture** to large projects.  
+I noted three stages in the governance discussion — monitor, control and standardise. The **MCP** session helped me picture why that sequence matters. An agent that looks up policies could use a search tool connected to a document collection. Giving it permission to change customer records would introduce unnecessary risk.
 
-#### Hands-on technical exposure
-- Participating in **event storming** sessions helped me visualize how to **model business processes** into domain events.  
-- Learned how to **split microservices** and define **bounded contexts** to manage large-system complexity.  
-- Understood trade-offs between **synchronous and asynchronous communication** and integration patterns like **pub/sub, point-to-point, streaming**.  
+The idea I took from **AWS Security Agent** was to write security requirements during design and use them to review code and pull requests. For example, a requirement that staff can only read conversations within their assigned scope leads directly to a test involving two accounts with different permissions.
 
-#### Leveraging modern tools
-- Explored **Amazon Q Developer**, an AI tool for SDLC support from planning to maintenance.  
-- Learned to **automate code transformation** and pilot serverless with **AWS Lambda** to improve productivity.  
+### What I learned
 
-#### Networking and discussions
-- The workshop offered opportunities to exchange ideas with experts, peers, and business teams, enhancing the **ubiquitous language** between business and tech.  
-- Real-world examples reinforced the importance of the **business-first approach** rather than focusing solely on technology.  
+I used to focus on whether the code an AI assistant produced would run. I now ask myself one more question before accepting a change. Without the assistant’s explanation, could I trace the data flow, explain why the code is needed and point out a case where it might fail?
 
-#### Lessons learned
-- Applying DDD and event-driven patterns reduces **coupling** while improving **scalability** and **resilience**.  
-- Modernization requires a **phased approach** with **ROI measurement**; rushing the process can be risky.  
-- AI tools like Amazon Q Developer can significantly **boost productivity** when integrated into the current workflow.  
+### Applying what I learned after the event
 
-#### Some event photos
-*Add your event photos here*  
+After the Watch Party, I explored **spec-driven development with AI** in more depth. I first tried it on personal projects, then continued using it for university coursework and for OmniInbox during my internship.
 
-> Overall, the event not only provided technical knowledge but also helped me reshape my thinking about application design, system modernization, and cross-team collaboration.
+The biggest change was how I approached a new feature. I used to describe an idea to an AI assistant, ask it to draft the code and fill in missing requirements as I read through the result. Now I start by writing down what the user needs to do, what should happen and which cases I might overlook. I then review the proposed design with the assistant and break the work into smaller tasks before implementing them one at a time.
+
+I find this especially useful when I return to a feature a few days later. The specification reminds me why I chose a particular approach and what to check when I change the code. On group projects, it also gives my teammates and me a shared reference when we discuss what counts as finished.
+
+### My experience at the Ho Chi Minh City Watch Party
+
+What stayed with me most was **spec-driven development with AI**. Hearing about Techcombank’s transformation and how TCBS used Kiro reminded me of times I kept rewriting a prompt because I hadn’t quite worked out how the feature should behave. Writing the specification first helps me spot the parts I still need to think through.
+
+I also remember the line *“Your best work is invisible.”* Later, when I deployed a Lambda function on AWS and checked latency in CloudWatch, I began to appreciate how much work goes into what feels like a simple action to a user.
+
+![My attendee badge showing the name Nam Pham](/images/4-EventParticipated/4.1-Event1/badge.jpg)
+
+*My event badge.*
+
+![AWS registration approval for the Ho Chi Minh City Watch Party on 29 September 2026](/images/4-EventParticipated/4.1-Event1/confirmation.webp)
+
+*The AWS registration confirmation with the time and address of the Ho Chi Minh City venue.*
+
+### References
+
+- [AWS Cloud and AI Day Hanoi · Keynote](https://aws.amazon.com/events/cloud-day-hanoi/) · [Agenda · HCMC Watch Party](https://aws.amazon.com/events/cloud-day-hanoi/agenda/)
+- [AWS · AI-Driven Development Life Cycle](https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/)
+- Kiro · [Specs](https://kiro.dev/docs/specs/) · [Property-based testing](https://kiro.dev/docs/specs/correctness/) · [Steering](https://kiro.dev/docs/steering/) · [Hooks](https://kiro.dev/docs/hooks/) · [MCP](https://kiro.dev/docs/mcp/)
+- [AWS Security Agent](https://docs.aws.amazon.com/securityagent/latest/userguide/what-is.html) · [CloudWatch · Generative AI observability](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/GenAI-observability.html)
+- AWS Lambda · [Execution environment lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html)

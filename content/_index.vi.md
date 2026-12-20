@@ -34,7 +34,7 @@ chapter: false
 1.  [Worklog](1-worklog/)
 2.  [Proposal](2-proposal/)
 3.  [Các bài blogs đã đăng](3-blogsposted/)
-4.  [Các events đã tham gia](4-eventparticipated/)
+4.  [Các sự kiện đã tham gia](4-eventparticipated/)
 5.  [Workshop](5-workshop/)
 6.  [Tự đánh giá](6-self-evaluation/)
 7.  [Chia sẻ, đóng góp ý kiến](7-feedback/)
