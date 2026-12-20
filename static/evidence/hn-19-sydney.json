@@ -1,0 +1,29 @@
+{
+  "region": "ap-southeast-2",
+  "owner": "Hoài Nam",
+  "environment": "manual",
+  "timeBasis": "UTC. Date-only values refer to the archive file modification date, not a verified execution time. UNKNOWN means no verified execution time.",
+  "scenarios": [
+    {
+      "category": "functional",
+      "scenario": "Assignment and stale update",
+      "time_utc": "2026-12-17T10:38:28Z/2026-12-17T11:10:11Z",
+      "input": "Two agents with the same initial version per case",
+      "expected": "One success and one conflict per case",
+      "actual": "200/409 twice. Assignment v7 to v8, status v8 to v9.",
+      "evidence": "40d",
+      "status": "PASS"
+    },
+    {
+      "category": "reliability",
+      "scenario": "Outbound replay",
+      "time_utc": "2026-12-17T11:32:35Z/2026-12-17T11:40:46Z",
+      "input": "Replay same synthetic intent",
+      "expected": "No extra version increment",
+      "actual": "SENT twice, version stayed at 11 on replay",
+      "evidence": "40e",
+      "status": "PASS"
+    }
+  ],
+  "source": "docs/report/evidence/5-4-3-manual-2026-12-17-results.json"
+}

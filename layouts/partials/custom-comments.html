@@ -1,0 +1,15 @@
+{{/* The Learn theme exposes this slot immediately after the shared page body. */}}
+{{ if and .IsSection (eq (lower .Section) "5-workshop") (.Eq .FirstSection) }}
+  {{ $lang := .Language.Lang }}
+  {{ $vi := eq $lang "vi" }}
+  <section class="nam-contribution" aria-labelledby="hoai-nam">
+    {{ .RenderString (dict "display" "block") (readFile (printf "assets/contribution/%s.md" $lang)) }}
+    <h3>{{ if $vi }}Minh chứng và mã nguồn{{ else }}Evidence and source code{{ end }}</h3>
+    {{ $repo := "https://github.com/YuuuuBin2k5/fcaj-omniinbox-backend/blob/ceb1ff48cca2bf57d7a8d7014c8b706f1d4187aa" }}
+    <ul>
+      <li><strong>HN-19</strong> · <a href="{{ "evidence/hn-19-sydney.json" | relURL }}">{{ if $vi }}Kết quả 40d và 40e (JSON){{ else }}Results for 40d and 40e (JSON){{ end }}</a> · <a href="{{ $repo }}/tests/hn19-nam-concurrency.test.mjs">{{ if $vi }}Mã kiểm thử cập nhật đồng thời{{ else }}Concurrency tests{{ end }}</a></li>
+      <li><strong>HN-20</strong> · <a href="{{ "evidence/5-4-3-manual-2026-12-14-lambda.csv" | relURL }}">{{ if $vi }}Năm lần gọi Lambda (CSV){{ else }}Five Lambda invocations (CSV){{ end }}</a> · <a href="{{ printf "images/5-Workshop/5-4-3/annotated/%s/543-08-timing.png" $lang | relURL }}">{{ if $vi }}Ảnh đối chiếu thời gian{{ else }}Timing screenshot{{ end }}</a></li>
+      <li><a href="{{ $repo }}/docs/report/evidence/5-3-2-manual-2026-12-17-backend.md">{{ if $vi }}Biên bản bàn giao backend tại Sydney{{ else }}Sydney backend handover (Vietnamese){{ end }}</a> · <a href="{{ $repo }}/docs/report/evidence/5-4-3-manual-2026-12-17-results.json">{{ if $vi }}Kết quả gốc theo kịch bản{{ else }}Original scenario results{{ end }}</a></li>
+    </ul>
+  </section>
+{{ end }}

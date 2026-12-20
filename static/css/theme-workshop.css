@@ -286,3 +286,19 @@ body[data-url*="/1-worklog/"] #body-inner > table:first-of-type td:nth-child(5) 
 body[data-url*="/1-worklog/"] #body-inner > table:first-of-type td:is(:nth-child(3), :nth-child(4)) {
   white-space: nowrap;
 }
+
+.nam-contribution {
+  margin-top: 2rem;
+  border-top: 2px solid #ff9900;
+  overflow-wrap: anywhere;
+}
+.nam-contribution table {
+  display: block;
+  overflow-x: auto;
+}
+.nam-contribution th, .nam-contribution td {
+  vertical-align: top;
+  min-width: 12rem;
+}
+.nam-contribution code { white-space: normal; }
+.nam-contribution h2, .nam-contribution h3 { scroll-margin-top: 5rem; }
