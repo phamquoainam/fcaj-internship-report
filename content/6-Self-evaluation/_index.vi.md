@@ -6,25 +6,27 @@ chapter: false
 pre: " <b> 6. </b> "
 ---
 
-Trong tám tuần đầu của First Cloud AI Journey, em học các dịch vụ AWS qua AWS Skill Builder, video của AWS Study Group và các bài thực hành trên Cloud Quest. Từ [tuần 9](../1-worklog/1.9-week9/), em phụ trách tiếp nhận tin nhắn, xử lý dữ liệu và xây dựng REST API cho Portal của **OmniInbox**.
+Trong [buổi học đầu tiên ở HCMUTE](../1-worklog/1.1-week1/), em tập đọc sơ đồ kiến trúc của một trang web. Em lần theo từng mũi tên, từ lúc người dùng gõ địa chỉ đến khi trang web hiện ra trên trình duyệt. Đến chỗ nào chưa giải thích được, em ghi lại để tìm hiểu trong buổi thực hành sau.
 
-Có một câu hỏi em theo đuổi đến cuối kỳ. Khi hệ thống trả về `QUEUED`, làm sao em biết tin của khách đã được lưu và Portal của nhân viên đã nhận được tin? Đến [tuần 12](../1-worklog/1.12-week12/), trong lượt đo R1810, nhóm em đã đối chiếu đủ 20 mã tin trong lịch sử với 20 tin Portal nhận được. Em thấy mình tiến bộ nhất ở việc biết cần tìm bằng chứng ở đâu để trả lời một câu hỏi như vậy.
+Gần cuối kỳ, khi viết [bài blog về cách CloudFront phân phối GTA VI](../3-blogsposted/3.1-blog1/) để chia sẻ trên AWS Study Group VN, em lại lần theo đường đi của một yêu cầu. Lần này, em phải tìm cách giải thích cho người khác hiểu chuyện gì xảy ra khi hàng nghìn người cùng tải một phần của trò chơi mà bộ nhớ đệm vẫn còn trống. Có những chỗ đọc tài liệu em thấy rất dễ hiểu, đến khi tự viết thành lời mới biết mình cần đọc lại.
 
-### Tự đánh giá đến ngày 20/12/2026
+Đó là thay đổi em thấy rõ nhất ở mình trong kỳ thực tập. Em đã biết tự tìm câu trả lời cho những điều mình thắc mắc, kiểm tra cách hiểu của mình qua bài thực hành và tự tin hơn khi chia sẻ điều đã học với mọi người.
+
+### Em tự đánh giá mình như thế nào?
 
 | Tiêu chí | Mức tự đánh giá | Nhận xét của em |
 | --- | :---: | --- |
-| **Kiến thức chuyên môn** | Khá | Em có thể lần theo đường đi của một tin qua API Gateway, Lambda, SQS và DynamoDB để tìm bước cần kiểm tra. Với một kiến trúc lạ, em vẫn lúng túng khi phải cân nhắc giữa chỉnh cấu hình và thay dịch vụ, nhất là khi cần tính cả chi phí. |
-| **Khả năng tự học và nghiên cứu** | Tốt | Ở [tuần 2](../1-worklog/1.2-week2/), em trao đổi với ChatGPT về chi phí khi dừng máy EC2 rồi đối chiếu với tài liệu AWS. Em học được cách tính riêng chi phí lưu trữ EBS và kiểm tra ổ nào sẽ bị xóa khi chấm dứt máy. |
-| **Tính chủ động trong công việc** | Tốt | Trước khi chọn khóa cho bảng dữ liệu, em đã đặt ra tình huống tin đến muộn. Em dùng tình huống này để đặt ra yêu cầu cho Portal. Tin đến muộn phải xuất hiện trong lịch sử nhưng không được thay thế tin mới nhất ở phần xem trước. |
-| **Kỷ luật và tuân thủ quy định** | Tốt | Em theo sát các mốc của FCAJ và tổng hợp [nhật ký 12 tuần](../1-worklog/) kèm nguồn tham khảo. Khi rà lại, em phải ước tính một số ngày và đã ghi chú rõ. Lần sau em sẽ ghi ngày vào tên tệp ngay khi lưu minh chứng. |
-| **Kỹ năng giao tiếp** | Tốt | Khi chuẩn bị kiểm thử, em gửi cho các bạn mã hội thoại, các thao tác cần làm và kết quả mong đợi. Nhờ có đủ thông tin, các bạn có thể tự chạy lại từng ca mà không cần chờ em hướng dẫn trực tiếp. |
-| **Làm việc nhóm** | Tốt | Em cùng Duy thống nhất cách cấp vé kết nối WebSocket qua REST và chuẩn bị dữ liệu thử với Trung Nam. Ở [ca MF-06](../5-workshop/4-testing-demo/1-message-flow/#mf-06-chỉ-gửi-lại-khi-đã-xác-nhận-thất-bại), Nhật Anh thử lại tin gửi lỗi từ Portal. Em đối chiếu Portal, sự kiện WebSocket và bản tổng hợp DynamoDB để xác nhận tin chuyển từ `FAILED` sang `SENT` và giữ nguyên mã. |
-| **Năng lực giải quyết vấn đề** | Tốt | Trong [lần thử 40e của HN-19](../5-workshop/#hn-19), hai yêu cầu cùng `requestId` đều trả về `SENT`. Em đọc lại lịch sử WebChat mô phỏng sau mỗi lần gửi để kiểm tra trùng lặp. Cả hai lần đều có ba tin, chỉ một tin đi. Phiên bản hội thoại trả về vẫn là 11. |
-| **Đóng góp cho Workshop** | Tốt | Em phụ trách [DynamoDB và hàng đợi](../5-workshop/3-manual-deployment/2-dynamodb-sqs-dlq/), [Lambda và REST API](../5-workshop/3-manual-deployment/3-lambda-rest-api/) cùng [chống trùng, thử lại và phục hồi tin lỗi](../5-workshop/4-testing-demo/3-deduplication-retry-dlq/). Em hướng dẫn người làm lab đối chiếu mã tin trước và sau khi đưa tin từ hàng đợi lỗi về hàng đợi chính. |
+| **Kiến thức chuyên môn** | Khá | Khi học về [cơ sở dữ liệu](../1-worklog/1.5-week5/), em đã biết cân nhắc cách lưu dữ liệu dựa trên việc cửa hàng cần tra cứu từng đơn hàng hay xem các hoạt động gần đây của khách. Em còn thiếu kinh nghiệm ước tính chi phí khi lượng người dùng thay đổi. |
+| **Khả năng tự học và nghiên cứu** | Tốt | Em thường học lý thuyết trên AWS Skill Builder rồi làm lab theo video của AWS Study Group. Khi còn vướng, em hỏi thêm ChatGPT và đối chiếu lại với tài liệu AWS. Em đã hoàn thành [12 nhiệm vụ của AWS Cloud Quest – Cloud Practitioner](../1-worklog/1.3-week3/). |
+| **Tính chủ động trong công việc** | Tốt | Khi đọc tài liệu để viết blog, em tìm thêm số liệu từ nhiều nguồn. Nhờ kiểm tra lại phạm vi của biểu đồ, em nhận ra con số 122 Tbps bao gồm cả lưu lượng video và tải game. Nếu dùng con số này cho riêng GTA VI, em sẽ khiến người đọc hiểu sai. |
+| **Kỷ luật và tuân thủ quy định** | Tốt | Em đã sắp xếp thời gian tự học, tham gia đủ 10 buổi tại văn phòng và hoàn thành [Worklog 12 tuần](../1-worklog/). Em vẫn cần ghi chép sát ngày hơn vì em phải ước tính một số ngày làm lab khi tổng hợp lại nhật ký. |
+| **Kỹ năng giao tiếp** | Tốt | Qua những lần trao đổi với các anh chị mentor và các bạn ở trường khác, em dần biết cách nói rõ mình đã thử gì, hiểu đến đâu và còn vướng ở bước nào. Em thấy dễ mở lời hơn khi có một ví dụ cụ thể để cùng bàn. |
+| **Làm việc nhóm** | Tốt | Duy và em thống nhất cách cấp vé kết nối WebSocket trước khi mỗi người triển khai phần của mình. Khi chuẩn bị kiểm thử với Nhật Anh và Trung Nam, em gửi kèm dữ liệu mẫu, cách thực hiện và kết quả mong đợi để các bạn có thể tự kiểm tra phần của mình. |
+| **Năng lực giải quyết vấn đề** | Tốt | Từ câu hỏi [vì sao đã mở cổng mà vẫn không kết nối được](../1-worklog/1.3-week3/), em học cách kiểm tra lần lượt địa chỉ máy, đường đi và đường về của dữ liệu, rồi mới quyết định cần sửa cấu hình nào. |
+| **Đóng góp cho Workshop** | Tốt | Em phụ trách phần tiếp nhận, lưu tin nhắn và REST API của OmniInbox. Em cũng viết lại [cách em tìm và sửa lỗi khiến nhân viên có thể bỏ sót tin mới](../5-workshop/#gap-c), kèm kết quả kiểm thử để người đọc tự đối chiếu. |
 
-### Hai việc em muốn làm tốt hơn
+### Điều em muốn tiếp tục rèn luyện
 
-**Đánh giá chi phí trước khi đề xuất thay đổi.** Khi xem [dự toán OmniInbox](../2-proposal/), em khá bất ngờ vì riêng AWS WAF đã chiếm 7,01 USD trong tổng số 8,45 USD mỗi tháng. Em giải thích được vì sao nhóm cần WAF nhưng chưa đủ tự tin để đề xuất đổi gói. Em muốn kiểm tra xem [gói CloudFront Free](../5-workshop/5-cost-optimization/) có đáp ứng cả hai quy tắc WAF đang dùng hay không, rồi so sánh gói này với phương án trả theo mức sử dụng. Em sẽ tính chi phí ở mức lưu lượng hiện tại và khi số yêu cầu tăng gấp đôi.
+Khi xem [bài viết của Vĩ về tối ưu chi phí](../3-blogsposted/3.3-blog3/), em để ý cách bạn tách từng khoản ra so sánh. Em nhận ra mình có thể mất rất nhiều thời gian tìm cách giảm chi phí của một dịch vụ vốn chỉ chiếm một phần rất nhỏ trong tổng dự toán.
 
-**Tìm nguyên nhân tin đến chậm.** Trong [lượt đo R1810](../5-workshop/4-testing-demo/4-performance-demo-video/), hai tin chậm nhất trùng thời điểm hàm Lambda xử lý tin khởi động lạnh. Em chưa biết bước này chiếm bao nhiêu trong tổng thời gian chờ. Lần tới, em muốn cho nhiều khách gửi tin cùng lúc, dùng mã của từng tin để đối chiếu thời gian chờ trong SQS, thời gian chạy Lambda và thời điểm Portal nhận tin.
+Với đồ án tiếp theo, em muốn tự lập dự toán trước khi triển khai, sau đó đối chiếu với chi phí thực tế và viết lại những chỗ mình tính chưa sát. Em muốn duy trì việc viết blog sau kỳ thực tập vì đây là cách giúp em nhận ra mình còn chưa hiểu kỹ điều gì.

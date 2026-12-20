@@ -6,25 +6,27 @@ chapter: false
 pre: " <b> 6. </b> "
 ---
 
-I spent my first eight weeks in First Cloud AI Journey studying AWS services through AWS Skill Builder, AWS Study Group videos and Cloud Quest labs. In [week 9](../1-worklog/1.9-week9/), I took responsibility for receiving and processing messages and building the REST API for the **OmniInbox** Portal.
+In [my first session at HCMUTE](../1-worklog/1.1-week1/), I practised reading a website architecture diagram. I followed each arrow from the moment someone typed in a web address until the page appeared in their browser. Whenever I couldn't explain a step, I wrote down a question to explore in the next lab.
 
-One question stayed with me through the end of the internship. When the system returns `QUEUED`, how can I tell whether the message was stored and reached the agent's Portal? In [week 12](../1-worklog/1.12-week12/), our team matched all 20 message IDs in the conversation history to the 20 messages the Portal received in run R1810. The biggest change for me was learning how to find the evidence to answer that question.
+Towards the end of the internship, I traced the path of a request again, this time for [a blog post on how CloudFront delivered GTA VI](../3-blogsposted/3.1-blog1/) that I shared with AWS Study Group VN. I had to explain what happens when thousands of people try to download the same part of a game while the cache is still empty. Some passages in the documentation seemed perfectly clear until I tried to put them into my own words. Then I knew which parts I needed to read again.
 
-### Self-evaluation as of 20 December 2026
+That is where I see the biggest change in myself over the past three months. I've learned to follow up on my own questions, test my understanding in a lab and share what I've learned with more confidence.
+
+### How I rate my progress
 
 | Criterion | Rating | My assessment |
 | --- | :---: | --- |
-| **Technical knowledge** | Fair | I can trace a message through API Gateway, Lambda, SQS and DynamoDB to identify which step to investigate. With an unfamiliar architecture, I still struggle to decide whether to adjust the configuration or switch services, especially when I need to weigh the costs. |
-| **Independent learning and research** | Good | In [week 2](../1-worklog/1.2-week2/), I asked ChatGPT about costs after stopping an EC2 instance, then checked the answer against AWS documentation. I learned to account for EBS storage separately and check which volumes would be deleted on termination. |
-| **Initiative** | Good | Before choosing the database keys, I considered what should happen when a message arrives late. I wanted to verify that it would appear in the conversation history while the Portal preview still showed the most recent message. |
-| **Discipline and compliance** | Good | I tracked FCAJ milestones and compiled a [12-week worklog](../1-worklog/) with references. I marked the dates I had to estimate when reviewing my notes. Next time, I will include the date in each filename as soon as I save the evidence. |
-| **Communication** | Good | When preparing tests, I shared the conversation ID, steps and expected results with my teammates. They could then repeat each test without waiting for me to walk them through it. |
-| **Teamwork** | Good | Duy and I agreed on how to issue WebSocket tickets over REST, and I prepared test data with Trung Nam. In [MF-06](../5-workshop/4-testing-demo/1-message-flow/#mf-06-retry-only-a-confirmed-failure), Nhật Anh retried a failed message from the Portal. I checked the Portal, WebSocket event and DynamoDB summary to confirm that the status changed from `FAILED` to `SENT` while the message ID stayed the same. |
-| **Problem-solving** | Good | In [HN-19 run 40e](../5-workshop/#hn-19), two requests with the same `requestId` both returned `SENT`. To check for duplicates, I retrieved the simulated WebChat history after each request. Both times it showed three messages, only one outbound. Both responses reported conversation version 11. |
-| **Contribution to the Workshop** | Good | I was responsible for [DynamoDB and queues](../5-workshop/3-manual-deployment/2-dynamodb-sqs-dlq/), [Lambda and REST APIs](../5-workshop/3-manual-deployment/3-lambda-rest-api/) and [deduplication, retries and recovery](../5-workshop/4-testing-demo/3-deduplication-retry-dlq/). I explained how to compare message IDs before and after moving a message from the dead-letter queue back to the source queue. |
+| **Technical knowledge** | Fair | I've learned to choose services based on what an application needs to do. In [week 5](../1-worklog/1.5-week5/), I compared looking up an order with viewing a customer's recent activity to decide how to store the data. I still need practice estimating how costs change as the number of users grows. |
+| **Independent learning and research** | Good | I usually started with a lesson on AWS Skill Builder, then followed an AWS Study Group lab video. When I got stuck, I asked ChatGPT follow-up questions and checked the answers against AWS documentation. I completed [all 12 AWS Cloud Quest – Cloud Practitioner assignments](../1-worklog/1.3-week3/). |
+| **Initiative** | Good | While researching my blog post, I looked for figures from several sources. Checking what the chart covered helped me catch an important detail. The 122 Tbps figure included both video traffic and game downloads. Attributing it all to GTA VI would have misled readers. |
+| **Discipline and compliance** | Good | I made time for independent study, attended all 10 office sessions and completed my [12-week worklog](../1-worklog/). I need to record my work closer to the time I do it. I had to estimate a few lab dates when I put my notes together. |
+| **Communication** | Good | Talking with mentors and students from other universities helped me explain what I had tried, what I understood and where I was stuck. I found it easier to start a conversation when I had a specific example to discuss. |
+| **Teamwork** | Good | Duy and I agreed on how to issue WebSocket tickets before we each worked on our part. When preparing tests with Nhật Anh and Trung Nam, I shared sample data, steps and expected results so they could check their work independently. |
+| **Problem-solving** | Good | Asking [why a connection might fail even after I opened the port](../1-worklog/1.3-week3/) taught me to check the machine's address and trace traffic in both directions before deciding which setting to change. |
+| **Contribution to the Workshop** | Good | I worked on message intake, storage and the REST API for OmniInbox. I also documented [how I found and fixed a bug that could cause agents to overlook new messages](../5-workshop/#gap-c) and included test results so readers could compare the behaviour before and after the fix. |
 
-### Two things I want to improve
+### What I want to keep working on
 
-**Evaluating costs before recommending a change.** I was surprised that AWS WAF alone accounted for $7.01 of our [estimated monthly cost of $8.45](../2-proposal/). I could explain why we needed WAF, but I was unsure whether to recommend switching plans. I want to check whether the [CloudFront Free plan](../5-workshop/5-cost-optimization/) supports both of our WAF rules, then compare it with our current pay-as-you-go setup at today's request volume and at twice that volume.
+In [Vĩ's post on cost optimisation](../3-blogsposted/3.3-blog3/), I noticed how he compared the estimates one item at a time. It made me realise how easily I could spend hours trying to cut the cost of a service that accounts for very little of the total.
 
-**Finding out why some messages take longer.** In [run R1810](../5-workshop/4-testing-demo/4-performance-demo-video/), the two slowest messages coincided with cold starts of the Lambda function that processes messages. I still do not know how much of the delay those cold starts explain. In my next test, I want to simulate several customers sending messages at once and use each message ID to track time in SQS, Lambda execution time and arrival at the Portal.
+For my next project, I want to prepare an estimate before deployment, compare it with actual spending and write about where my assumptions fell short. I plan to keep blogging after the internship because writing helps me spot gaps in my understanding.

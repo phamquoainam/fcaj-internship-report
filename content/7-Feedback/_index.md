@@ -6,30 +6,38 @@ chapter: false
 pre: " <b> 7. </b> "
 ---
 
-### What stayed with me from FCAJ
+In my first few weeks at FCAJ, I sometimes spent quite a while just deciding what to study next. A single topic might have a Skill Builder lesson, an AWS Study Group video, a Cloud Journey lab and plenty of further reading. I liked having the freedom to plan my own learning. It took me a while, though, to know when to pause the video, open the AWS Console and try something on my own.
 
-At [FCAJ Community Day](../4-eventparticipated/4.2-event2/), the artwork on the cards first caught my eye during the game demo by Khang and her team. What stayed with me was her account of the problems they found in their original design and how they changed the architecture. Looking at the finished diagram alone, I would have missed the decisions they had to revisit along the way.
+Gradually, I found a way of studying that worked for me. After finishing a lab, I would change one small requirement. If a website only had a few HTML files and images, for example, did I need to keep a server running all day? A question like that helped me decide what to read next. When several answers seemed reasonable, I enjoyed talking them through with other people.
 
-That made me think about how I usually present my own projects. I tend to spend most of the demo showing features that work. Now I also want to explain where I got stuck, what I tried and which results led me to my final choice.
+### Learning at the office
 
-I also changed one habit when coding with AI. After learning about **spec-driven development** at [AWS Cloud and AI Day](../4-eventparticipated/4.1-event1/), I started writing down requirements before asking AI for help. I tried this on personal projects, then on university assignments and eventually on OmniInbox. “Let an agent claim a conversation” seemed clear enough until I pictured two agents looking at the same conversation. If one claims it first, what should the other see? Writing out that scenario gave me something specific to check when reviewing the code AI suggested.
+What I looked forward to most during my 10 sessions at the office was sitting down with students from other universities. We were all learning AWS, yet each of us had a different way of choosing resources, working through labs and making time to study. Hearing how others went about it gave me ideas to try at home. I also grew more comfortable talking about what I found difficult.
 
-### How satisfied I am with the programme
+I enjoyed hearing how the mentors learned AWS and divided up work on their projects. In a lab, I usually knew which steps to follow. Working with other people meant making decisions for ourselves. If we had just one session left before a demo, what should we test first? That was when I most appreciated hearing from people who had faced similar choices.
 
-I am **very satisfied** with FCAJ. I particularly valued talking to mentors and students from other universities about learning AWS, dividing up work and dealing with difficulties on a team project. When I study on my own, I can follow a lab step by step. When a demo is approaching and several scenarios remain untested, I want to hear how other teams decide what to test first. I hope future sessions continue to make time for the difficult decisions teams face during a project.
+### What I took away from the events
 
-### What I would improve
+Just before the internship began, I heard about writing specifications when working with AI at [AWS Cloud and AI Day](../4-eventparticipated/4.1-event1/). I used to ask AI for a first attempt and then revise my prompt several times. When I tried writing down what a feature should do first, I realised that some of those revisions came from my own uncertainty about what the user needed.
 
-If I could suggest just one change, it would be to **pair each topic with a hands-on lab in a study guide from day one**. I spent quite a while matching Skill Builder lessons to AWS Study Group videos and AWS documentation. I would pair each lab with a short reading and a question to check my understanding. For example, after a lab on SQS, could I find a message that failed processing and verify that the next attempt succeeded?
+At [FCAJ Community Day](../4-eventparticipated/4.2-event2/), Henry Duc Bui showed a simple HTML page that his team used to discuss an idea before they started coding. I also enjoyed hearing Khang explain why her team had revisited the original design of their card game. Since then, when discussing a feature with teammates, I try to think of an example we can all look at together. For an interface, it might be a sketch. For an API, a sample request and response can be enough.
 
-Three other changes would help new interns plan their work.
+One of my favourite memories from the last few weeks was [Cloud Mastery FPT](../4-eventparticipated/4.3-event3/). No matter how many times I scanned the QR code, I couldn't join the quiz, so I played along from the screen. Trung Nam got in and even made the top five. I was happy for him and a little disappointed I couldn't compete alongside him. I still remember the question about four tasks sharing a workload. If one stopped, the other three could handle the requests but would have no capacity to spare. A few weeks earlier, I might have stopped at “the system still works”. That day I wanted to know how much more traffic it could handle.
 
-- **Show when each Cloud Journey lab was last checked.** If a setting has a new name or a button has moved in the AWS Console, a note beside the old screenshot would reassure learners that they are on the right track until the image is updated.
-- **Share one calendar for the internship.** I would include team formation, the Proposal deadline, Workshop completion and the individual report deadline. Highlighting any dates that change would help teams reassign work in time.
-- **Walk through examples of how reports are assessed at orientation.** A Daily Worklog entry with sources and an example of acceptable proof of attendance would show interns what to save from the first week. A checklist could also identify team and individual work, required and extra-credit items, and where to submit each one.
+### How I feel about FCAJ and what I would improve
+
+I am **very satisfied** with my internship at FCAJ. At the start, I was usually the one looking for resources, watching videos and asking questions. When I published my own post in AWS Study Group VN, I realised how good it felt to have something to share with other students learning on their own. I hope future interns will have just as much time to talk to mentors in person.
+
+My first suggestion would be to **offer a short study guide in the first week**. For each topic, I would suggest one lesson, a related lab and a question to help students check their understanding. More advanced resources could go in a separate reading list for anyone who wants to explore further.
+
+Three other changes would have helped me.
+
+- **Show when each lab was last updated.** When a setting in the AWS Console had a different name from the one in the screenshot, it was hard to tell if I had missed a step. A short note at that point would help beginners.
+- **Put key dates on one calendar.** Having team formation, the Proposal, the Workshop and individual report deadlines in one place would help teams plan around schedule changes.
+- **Show examples of how to document the internship.** At orientation, I would have liked to see a daily worklog entry with references, an example of acceptable proof of event attendance and guidance on which parts we could complete together. A checklist of individual requirements, extra-credit items and submission instructions would also help.
 
 ### Would I recommend FCAJ to friends?
 
-**Yes.** I would recommend FCAJ to friends who have built web applications and want to understand what happens after deployment on AWS. My advice before they start would be to keep screenshots of the attempts that failed, too. A few lines about what they tried and what changed can help them explain why their team chose its architecture. Those notes tell the part of the story that is hard to see in the finished diagram.
+**Yes.** I would recommend FCAJ to friends who are interested in cloud computing and unsure where to start. I would encourage them to bring one question they have already explored at home each time they go to the office. That question might be how they meet a friend who shares the same interest.
 
-Thank you to the organisers, mentors and fellow students who took the time to share their experiences with me throughout the internship.
+Thank you to the organisers, the mentors and the friends I learned alongside over the past three months.
