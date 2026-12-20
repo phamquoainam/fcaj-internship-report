@@ -1,0 +1,18 @@
+{{ if .Params.tags }}
+<div class="tags">
+{{range .Params.tags}}
+  <a class="tag-link" href="{{ "/tags/" | relLangURL }}{{ . | urlize }}">{{ . }}</a>
+{{end}}
+</div>
+{{end}}
+{{ if and .IsSection (eq (lower .Section) "5-workshop") (.Eq .FirstSection) }}
+  {{ $vi := eq .Language.Lang "vi" }}
+  <nav class="contribution-links" aria-label="{{ if $vi }}Đóng góp cá nhân{{ else }}Personal contribution{{ end }}">
+    <a href="#hoai-nam">{{ if $vi }}Đóng góp của Hoài Nam{{ else }}Hoai Nam’s contribution{{ end }}</a>
+    <a href="#commits">GitHub</a>
+    <a href="#hn-19">HN-19</a>
+    <a href="#gap-c">GAP C</a>
+    <a href="#hn-20">HN-20</a>
+    <a href="#lessons">{{ if $vi }}Bài học{{ else }}Lessons{{ end }}</a>
+  </nav>
+{{ end }}

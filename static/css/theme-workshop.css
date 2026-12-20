@@ -302,3 +302,18 @@ body[data-url*="/1-worklog/"] #body-inner > table:first-of-type td:is(:nth-child
 }
 .nam-contribution code { white-space: normal; }
 .nam-contribution h2, .nam-contribution h3 { scroll-margin-top: 5rem; }
+
+.contribution-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1rem;
+  align-items: baseline;
+  padding: .7rem 1rem;
+  margin: 1rem 0;
+  background: #f4f7fa;
+  border-left: 4px solid #ff9900;
+  font-size: .95rem;
+}
+.contribution-links a:first-child { font-weight: bold; }
+.nam-contribution img { max-width: 100%; height: auto; }
+.nam-contribution td:first-child code { white-space: nowrap; }

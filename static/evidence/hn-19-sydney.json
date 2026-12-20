@@ -25,5 +25,40 @@
       "status": "PASS"
     }
   ],
-  "source": "docs/report/evidence/5-4-3-manual-2026-12-17-results.json"
+  "source": "docs/report/evidence/5-4-3-manual-2026-12-17-results.json",
+  "replay_check": {
+    "source": "40e-idempotency-replay-final.txt",
+    "date_utc": "2026-12-17",
+    "channel": "Synthetic WebChat",
+    "same_request_id": true,
+    "version_source": "POST responses only",
+    "checks": [
+      {
+        "operation": "Reply",
+        "post_utc": "11:32:35",
+        "http": 200,
+        "result": "SENT",
+        "version_before": 10,
+        "version_after": 11,
+        "history_get_utc": "11:33:49",
+        "history_count": 3,
+        "outbound_count": 1,
+        "more": false
+      },
+      {
+        "operation": "Replay",
+        "post_utc": "11:39:35",
+        "http": 200,
+        "result": "SENT",
+        "version_before": 11,
+        "version_after": 11,
+        "history_get_utc": "11:40:46",
+        "history_count": 3,
+        "outbound_count": 1,
+        "more": false
+      }
+    ],
+    "same_ordered_message_hashes": true,
+    "scope": "One controlled replay. No claim of exactly-once delivery across channels."
+  }
 }
