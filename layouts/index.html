@@ -1,0 +1,58 @@
+{{ partial "header.html" . }}
+{{- $vi := eq .Language.Lang "vi" -}}
+{{- $student := .Site.Data.student -}}
+{{- $format := cond $vi "02/01/2006" "2 January 2006" -}}
+{{- $photo := (resources.Get "pham-hoai-nam.jpg").Resize "720x jpg q88" -}}
+<span id="sidebar-toggle-span">
+  <a href="#" id="sidebar-toggle" data-sidebar-toggle=""><i class="fas fa-bars"></i> {{ cond $vi "Danh mục" "Menu" }}</a>
+</span>
+<article class="report-home">
+  <h1>{{ .Title }}</h1>
+  <section class="student-profile">
+    <div>
+      <h2>{{ cond $vi "Thông tin sinh viên" "Student information" }}</h2>
+      <dl>
+        <dt>{{ cond $vi "Họ và tên" "Full name" }}</dt>
+        <dd><strong>{{ .Site.Params.author }}</strong></dd>
+        <dt>{{ cond $vi "Số điện thoại" "Phone" }}</dt>
+        <dd><a href="tel:{{ $student.phone }}">{{ $student.phone }}</a></dd>
+        <dt>Email</dt>
+        <dd><a href="mailto:{{ $student.email }}">{{ $student.email }}</a></dd>
+        <dt>{{ cond $vi "Trường" "University" }}</dt>
+        <dd>{{ .Params.university }}</dd>
+        <dt>{{ cond $vi "Ngành" "Major" }}</dt>
+        <dd>{{ .Params.major }}</dd>
+        <dt>{{ cond $vi "Chuyên ngành" "Specialization" }}</dt>
+        <dd>{{ .Params.specialization }}</dd>
+        <dt>{{ cond $vi "Lớp" "Class" }}</dt>
+        <dd>{{ $student.class }}</dd>
+      </dl>
+    </div>
+    <img class="inline" src="{{ $photo.RelPermalink }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}"
+         alt="{{ cond $vi "Chân dung" "Portrait of" }} {{ .Site.Params.author }}">
+  </section>
+  <section>
+    <h2>{{ cond $vi "Thông tin thực tập" "Internship details" }}</h2>
+    <dl>
+      <dt>{{ cond $vi "Công ty" "Company" }}</dt>
+      <dd>{{ .Params.company }}</dd>
+      <dt>{{ cond $vi "Vị trí" "Position" }}</dt>
+      <dd>{{ .Params.position }}</dd>
+      <dt>{{ cond $vi "Người hướng dẫn" "Supervisor" }}</dt>
+      <dd>{{ $student.supervisor }}</dd>
+      <dt>{{ cond $vi "Thời gian thực tập" "Internship dates" }}</dt>
+      <dd>{{ time.Format $format $student.start }} – {{ time.Format $format $student.end }}</dd>
+      <dt>{{ cond $vi "Workshop OmniInbox" "OmniInbox Workshop" }}</dt>
+      <dd>{{ time.Format $format $student.workshop_start }} – {{ time.Format $format $student.workshop_end }}</dd>
+    </dl>
+  </section>
+  <nav aria-labelledby="report-contents">
+    <h2 id="report-contents">{{ cond $vi "Nội dung báo cáo" "Report contents" }}</h2>
+    <ol>
+      {{ range .Sections.ByWeight }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{ end }}
+    </ol>
+  </nav>
+</article>
+{{ partial "footer.html" . }}

@@ -6,7 +6,7 @@
 
 Chỉnh bản tiếng Anh trong `_index.md` và bản tiếng Việt trong `_index.vi.md`. Giữ trường `weight` để duy trì thứ tự menu.
 
-- `content/_index*` chứa hồ sơ mẫu. Thay thông tin và `static/images/avatar.png` trước khi nộp.
+- Trang chủ dùng thông tin chung trong `data/student.toml`, tên tác giả trong `config.toml` và nội dung song ngữ trong `content/_index*.md`. Hugo tạo ảnh hiển thị từ `assets/pham-hoai-nam.jpg` và tự sắp xếp mục lục theo `weight` trong `layouts/index.html`.
 - `content/1-Worklog` giữ 12 tuần. Mục 6 và 7 dành cho tự đánh giá và góp ý cá nhân.
 - `content/4-EventParticipated` gồm ba bài thu hoạch song ngữ. Ảnh dùng chung nằm trong `static/images/4-EventParticipated/` theo từng sự kiện.
 - Mục 2 và 5 dùng nguồn nhóm trong `OmniInbox/docs/report/`. Chỉ đồng bộ các trang đã hoàn thiện từ 5.1 đến 5.6 cùng ảnh và CSV được liên kết trong `static/`.
@@ -17,4 +17,4 @@ Chỉnh bản tiếng Anh trong `_index.md` và bản tiếng Việt trong `_ind
 
 Dùng Hugo 0.145.0. Chạy `hugo server --buildFuture` để xem trước hoặc `hugo --minify --buildFuture` để tạo `public/`. GitHub Actions tự xuất bản khi đẩy lên `main`. Không commit thư mục `public/`.
 
-Dùng đường dẫn tương đối viết thường giữa các trang. Giữ nguyên chữ hoa, chữ thường trong tên tệp ảnh. Ví dụ chèn ảnh bằng `![Mô tả](/images/avatar.png)`.
+Dùng đường dẫn tương đối viết thường giữa các trang. Giữ nguyên chữ hoa, chữ thường trong tên tệp ảnh. Ví dụ chèn ảnh bằng `![Kiến trúc OmniInbox](/images/2-Proposal/omniinbox-architecture.png)`.

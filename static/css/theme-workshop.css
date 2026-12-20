@@ -393,3 +393,62 @@ body[data-url$="/6-self-evaluation/"] #body-inner td:nth-child(2) {
     background: #fff;
   }
 }
+
+/* Bilingual report cover. Use the available page width beside the Learn sidebar. */
+.report-home {
+  container-type: inline-size;
+  max-width: 64rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+#body .report-home h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.65rem, 5cqi, 2.65rem);
+  line-height: 1.2;
+}
+#body .report-home h2 {
+  font-size: 1.45rem;
+  line-height: 1.25;
+  color: #283e5b !important;
+  border-left: 4px solid #ff9900;
+  padding-left: .7rem;
+  margin: 0 0 1rem;
+}
+.report-home section {
+  padding-block: 1.4rem;
+  border-top: 1px solid #d9e1e9;
+}
+.report-home dl {
+  display: grid;
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+  gap: .48rem 1.3rem;
+  margin: 0;
+  line-height: 1.5;
+}
+.report-home dt { font-weight: 600; color: #40546a; }
+.report-home dd { margin: 0; }
+.report-home a { color: #235e99; }
+.report-home .student-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(28%, 15rem);
+  align-items: center;
+  gap: 1.5rem;
+}
+#body .student-profile img.inline {
+  width: 100%;
+  height: auto;
+  max-width: 15rem;
+  border-radius: .45rem;
+  margin: 0 auto;
+}
+.report-home nav { padding-top: 1.4rem; border-top: 1px solid #d9e1e9; }
+.report-home ol { padding-left: 1.6rem; margin: 0; }
+.report-home li { padding: .22rem 0 .22rem .25rem; }
+@container (max-width: 39rem) {
+  .report-home .student-profile { grid-template-columns: minmax(0, 1fr); }
+  #body .student-profile img.inline { grid-row: 1; justify-self: center; max-width: 12rem; }
+}
+@container (max-width: 29rem) {
+  .report-home dl { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
+  .report-home dd + dt { margin-top: .55rem; }
+}
