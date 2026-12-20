@@ -95,9 +95,11 @@ The deployment team still needs to configure S3 Replication and check file versi
 
 [RIPE Labs measurements](https://labs.ripe.net/author/emileaben/whos-delivering-gta-6-a-ripe-atlas-measurement-story/) show that PlayStation and Xbox download hostnames can direct users to several CDNs through DNS. CloudFront measurements therefore cover only part of the delivery network that players use.
 
-For OmniInbox, I would start with a smaller test. When two agents open the Agent Portal, both can use the same JavaScript file from a given build. I would check the `X-Cache` header when requesting that file again through CloudFront. For the conversation history API, I would keep caching disabled and check the data returned for each signed-in session.
+Several agents can request the same JavaScript file from the Agent Portal at once. For eligible requests with the same cache key, CloudFront can serve multiple viewers with one origin fetch. Before proposing Origin Shield, I would measure how often S3 actually receives repeated requests for the same file version.
 
-Before proposing Origin Shield, I would measure how many repeated requests for the same file reach S3. That would give our team a basis for weighing the reduction in origin load against the cost of an extra cache tier.
+On the backend, I see a different timing problem. By the time SQS delivers a Telegram message again, the first attempt may have finished. The question is whether the message has already been stored. In [Workshop 5.4.3](../../5-workshop/4-testing-demo/3-deduplication-retry-dlq/), the Normalizer Lambda identifies the original message by `telegram#chatId#msgId`. Two chats with the same `msgId` still produce distinct keys.
+
+I would measure each case separately. For static files, I would count requests reaching S3. For messages, I would count DynamoDB records for the same source identifier after reprocessing.
 
 ## References
 

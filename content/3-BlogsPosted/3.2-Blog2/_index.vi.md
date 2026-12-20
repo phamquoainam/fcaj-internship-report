@@ -92,7 +92,15 @@ Các tệp JavaScript, CSS và hình ảnh có thể được lưu trong bộ nh
 
 ## Điều em rút ra
 
-Nếu chỉ thử một sản phẩm có thật, em có thể bỏ qua lỗi này vì cả trang web lẫn API đều hoạt động. Khi kiểm tra một API qua CloudFront, em sẽ thử thêm một mã sản phẩm không tồn tại và xem giao diện có hiển thị đúng thông báo từ backend hay không. Đây cũng là cách em có thể áp dụng khi kiểm tra các phản hồi lỗi trên Agent Portal của OmniInbox.
+Khi kiểm tra API danh sách hội thoại, em muốn biết yêu cầu đi qua đâu và phản hồi có còn đúng định dạng khi xảy ra lỗi. Nhóm đã thử cùng đường dẫn `/prod/conversations` theo ba cách tại Sydney.
+
+| Phép thử | Kết quả ghi nhận | Điều em kiểm tra |
+| --- | --- | --- |
+| E02 · Qua CloudFront, có token hợp lệ | `200`, JSON | Yêu cầu đến đúng REST API. |
+| E05 · Qua CloudFront, thiếu token | `401`, JSON | Giao diện nhận được lỗi xác thực để xử lý đăng nhập. |
+| E04 · Gọi thẳng API origin, có token nhưng thiếu header xác minh origin | `403`, JSON | Token hợp lệ vẫn chưa đủ để bỏ qua CloudFront. |
+
+Nếu cả ba lần đều hiện `200`, em sẽ mở **Response** để tìm dấu hiệu của `index.html` rồi đối chiếu [cấu hình CloudFront ở mục 5.3.6](../../5-workshop/3-manual-deployment/6-s3-cloudfront-waf/) với [ảnh kiểm thử E02, E04 và E05 ở mục 5.4.2](../../5-workshop/4-testing-demo/2-auth-access-security/).
 
 ## Tài liệu tham khảo
 

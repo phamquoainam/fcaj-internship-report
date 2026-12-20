@@ -92,7 +92,15 @@ JavaScript, CSS, and image files can benefit from caching. For an API that retur
 
 ## What I learned
 
-Testing only an existing product could easily hide this problem because both the page and the API would appear to work. When testing an API through CloudFront, I would also request a product ID that does not exist and check that the interface displays the backend's error message. I can use the same approach when checking error responses in the OmniInbox Agent Portal.
+When checking the conversation list API, I want to know where the request went and whether errors still reach the frontend in the expected format. Our team tested the same `/prod/conversations` path three ways in Sydney.
+
+| Test | Observed response | What I check |
+| --- | --- | --- |
+| E02 · CloudFront with a valid token | `200`, JSON | The request reached the REST API. |
+| E05 · CloudFront without a token | `401`, JSON | The frontend can detect the authentication error and handle sign-in. |
+| E04 · Direct API origin request with a valid token but no origin verification header | `403`, JSON | A valid token alone cannot bypass CloudFront. |
+
+If all three returned `200`, I would check **Response** for signs of `index.html` and compare the [CloudFront configuration in 5.3.6](../../5-workshop/3-manual-deployment/6-s3-cloudfront-waf/) with the [E02, E04 and E05 screenshots in 5.4.2](../../5-workshop/4-testing-demo/2-auth-access-security/).
 
 ## References
 

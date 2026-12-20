@@ -6,7 +6,9 @@ chapter: false
 pre: " <b> 3. </b> "
 ---
 
-Ba bài viết dưới đây được các thành viên nhóm OmniInbox chia sẻ trên AWS Study Group VN. Hai bài đầu phân tích cách CloudFront phân phối nội dung và xử lý phản hồi từ API. Trong bài thứ ba, Trường Vĩ dùng AWS Pricing Calculator để so sánh chi phí của hai cấu hình backend serverless.
+Ba bài viết này do nhóm OmniInbox chia sẻ trên AWS Study Group VN. Trong bài đầu, em tìm hiểu cách CloudFront xử lý hàng nghìn yêu cầu cùng tải một phần của trò chơi. Khi đối chiếu với backend OmniInbox, em thấy một câu hỏi tương tự xuất hiện ở hàng đợi SQS. Nếu hệ thống nhận hai lần cùng một tin nhắn, làm sao để nhân viên chỉ thấy một tin trong hộp thư?
+
+Hai bài tiếp theo của Khánh Duy và Trường Vĩ giúp em kiểm tra hai vấn đề khác khi triển khai hệ thống. API có trả đúng dữ liệu mà giao diện cần không? Khoản chi nào đáng tối ưu trước? Cuối mỗi bài, em liên hệ ví dụ với cấu hình hoặc kết quả kiểm thử trong Workshop.
 
 ### [Blog 1 – CloudFront giảm tải cho máy chủ gốc như thế nào khi phát hành GTA VI?](3.1-blog1/)
 

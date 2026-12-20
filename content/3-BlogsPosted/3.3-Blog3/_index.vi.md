@@ -75,7 +75,11 @@ Với dữ liệu tạm như giỏ hàng bỏ quên, nhóm có thể dùng Dynam
 
 ## Điều em rút ra
 
-Hai khoản giảm nhiều nhất là ghi log và đọc khóa API, cộng lại **30,90 USD/tháng**. Vì vậy, khi xem chi phí một API, em sẽ kiểm tra mỗi yêu cầu tạo ra bao nhiêu log và gọi thêm những dịch vụ nào trước khi giảm bộ nhớ Lambda. Khi chạy thử trên AWS, em cũng sẽ đặt cảnh báo qua AWS Budgets ở mức 80% ngân sách để phát hiện sớm nếu mức sử dụng vượt dự tính.
+Trong ví dụ website bán hàng tại Singapore, giảm lượng log và số lượt đọc khóa API giúp dự toán giảm tổng cộng **30,90 USD/tháng**. Khi áp dụng cách phân tích này vào OmniInbox, em bắt đầu bằng việc xếp các khoản chi theo giá trị.
+
+Theo [dự toán tại Sydney](../../2-proposal/), với 6.000 tin nhắn mỗi tháng, Lambda chỉ chiếm **0,01 USD** trong tổng **8,45 USD**. Ngay cả khi chi phí Lambda giảm một nửa, mức tiết kiệm theo bảng giá đã làm tròn cũng chỉ khoảng nửa cent mỗi tháng. Trong khi đó, WAF và CloudFront cộng lại là **7,18 USD**, gần 85% tổng dự toán.
+
+Vì vậy, em sẽ kiểm tra hạn mức và các quy tắc WAF được hỗ trợ trước khi đề xuất đổi gói CloudFront. Mức **1,27 USD/tháng** trong [Workshop 5.5](../../5-workshop/5-cost-optimization/) là dự toán nếu chuyển gói thành công. Nhóm chưa ghi nhận mức này trên hóa đơn thực tế.
 
 ## Tài liệu tham khảo
 

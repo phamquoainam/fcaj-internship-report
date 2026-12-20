@@ -95,9 +95,11 @@ Nhóm triển khai vẫn cần cấu hình S3 Replication và kiểm tra phiên 
 
 Theo [phân tích của RIPE Labs](https://labs.ripe.net/author/emileaben/whos-delivering-gta-6-a-ripe-atlas-measurement-story/), các tên miền tải game của PlayStation và Xbox có thể dẫn đến nhiều CDN qua DNS. Số liệu CloudFront chỉ phản ánh một phần của hệ thống phân phối mà người chơi sử dụng.
 
-Với OmniInbox, em có thể bắt đầu từ việc nhỏ hơn. Khi hai nhân viên mở Agent Portal, cả hai có thể dùng chung tệp JavaScript của cùng một bản build. Em sẽ kiểm tra header `X-Cache` khi tải lại tệp đó qua CloudFront. Với API lấy lịch sử hội thoại, em sẽ giữ chính sách tắt cache và kiểm tra dữ liệu theo từng phiên đăng nhập.
+Một tệp JavaScript của Agent Portal có thể được nhiều nhân viên tải cùng lúc. Nếu các yêu cầu có cùng khóa cache và đủ điều kiện gộp, CloudFront có thể dùng một lần lấy tệp từ origin để trả lời nhiều người. Trước khi đề xuất thêm Origin Shield, em sẽ đo số yêu cầu lặp thực sự đến S3 cho cùng một phiên bản tệp.
 
-Trước khi đề xuất thêm Origin Shield, em muốn biết S3 đang nhận bao nhiêu yêu cầu lặp cho cùng một tệp. Từ số liệu đó, nhóm mới có cơ sở so sánh phần tải giảm được với chi phí của tầng cache mới.
+Ở phía backend, em quan tâm đến một trường hợp dễ nhầm với việc gộp yêu cầu. Khi SQS giao lại một tin Telegram, lần xử lý đầu tiên có thể đã kết thúc. Lúc này, việc cần kiểm tra là tin đó đã được lưu hay chưa. Trong [Workshop 5.4.3](../../5-workshop/4-testing-demo/3-deduplication-retry-dlq/), Lambda Normalizer dùng khóa `telegram#chatId#msgId` để nhận diện tin gốc. Hai cuộc trò chuyện có cùng `msgId` vẫn tạo hai khóa khác nhau.
+
+Vì vậy, em dùng hai cách đo riêng. Với tệp tĩnh, em đếm số lần CloudFront phải gọi S3. Với tin nhắn, em đối chiếu số bản ghi trong DynamoDB theo định danh nguồn sau khi xử lý lại.
 
 ## Tài liệu tham khảo
 

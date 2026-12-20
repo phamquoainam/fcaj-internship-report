@@ -6,7 +6,9 @@ chapter: false
 pre: " <b> 3. </b> "
 ---
 
-Members of the OmniInbox team shared these three posts in AWS Study Group VN. The first two explore how CloudFront delivers files and handles API responses. In the third, Truong Vi uses AWS Pricing Calculator to compare two configurations for a serverless backend.
+Our OmniInbox team shared these three posts in AWS Study Group VN. In the first post, I explored how CloudFront handles thousands of requests for the same game chunk. That raised a related question for me while reviewing the OmniInbox backend. If SQS delivers a message twice, how can we make sure an agent sees it only once?
+
+Khanh Duy and Truong Vi explore two other questions I use when reviewing a deployment. Does the API return the data the frontend expects? Which cost is worth optimizing first? I close each post by relating the example to a configuration or test result from our workshop.
 
 ### [Blog 1 – How does CloudFront reduce origin load during a game release like GTA VI?](3.1-blog1/)
 

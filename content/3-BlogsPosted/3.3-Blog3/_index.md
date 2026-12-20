@@ -75,7 +75,11 @@ For temporary data such as abandoned shopping carts, DynamoDB Time to Live (TTL)
 
 ## What I learned
 
-Logging and API key retrieval accounted for the two largest savings, **USD 30.90 per month** combined. When reviewing the cost of an API, I would first check how much data each request logs and which other services it calls before reducing Lambda memory. During testing, I would also set an AWS Budgets alert at 80% of the budget to catch unexpected spending early.
+In the Singapore online store example, reducing log volume and API key lookups cut the estimate by **USD 30.90 per month**. To apply that approach to OmniInbox, I first ranked the costs by size.
+
+In the [Sydney estimate](../../2-proposal/) for 6,000 messages per month, Lambda accounts for **USD 0.01** of **USD 8.45**. Even halving Lambda costs would save about half a cent per month using the rounded figures. WAF and CloudFront together account for **USD 7.18**, nearly 85% of the estimate.
+
+I would therefore check the usage limits and supported WAF rules before recommending a CloudFront plan change. The **USD 1.27 per month** in [Workshop 5.5](../../5-workshop/5-cost-optimization/) is a projection if the switch succeeds. We have yet to observe that amount on an actual bill.
 
 ## References
 
