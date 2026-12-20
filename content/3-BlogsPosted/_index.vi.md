@@ -6,9 +6,9 @@ chapter: false
 pre: " <b> 3. </b> "
 ---
 
-Ba bài viết này do nhóm OmniInbox chia sẻ trên AWS Study Group VN. Trong bài đầu, em tìm hiểu cách CloudFront xử lý hàng nghìn yêu cầu cùng tải một phần của trò chơi. Khi đối chiếu với backend OmniInbox, em thấy một câu hỏi tương tự xuất hiện ở hàng đợi SQS. Nếu hệ thống nhận hai lần cùng một tin nhắn, làm sao để nhân viên chỉ thấy một tin trong hộp thư?
+Bốn bài viết này do nhóm OmniInbox chia sẻ trên AWS Study Group VN. Trong bài đầu, em tìm hiểu cách CloudFront xử lý hàng nghìn yêu cầu cùng tải một phần của trò chơi. Khi đối chiếu với backend OmniInbox, em thấy một câu hỏi tương tự xuất hiện ở hàng đợi SQS. Nếu hệ thống nhận hai lần cùng một tin nhắn, làm sao để nhân viên chỉ thấy một tin trong hộp thư?
 
-Hai bài tiếp theo của Khánh Duy và Trường Vĩ giúp em kiểm tra hai vấn đề khác khi triển khai hệ thống. API có trả đúng dữ liệu mà giao diện cần không? Khoản chi nào đáng tối ưu trước? Cuối mỗi bài, em liên hệ ví dụ với cấu hình hoặc kết quả kiểm thử trong Workshop.
+Hai bài tiếp theo của Khánh Duy và Trường Vĩ giúp em kiểm tra hai vấn đề khác khi triển khai hệ thống. API có trả đúng dữ liệu mà giao diện cần không? Khoản chi nào đáng tối ưu trước? Bài thứ tư của Trung Nam đưa em trở lại bài toán gửi trùng, lần này với email báo cáo định kỳ. Cuối mỗi bài, em liên hệ ví dụ với cấu hình hoặc kết quả kiểm thử trong Workshop.
 
 ### [Blog 1 – CloudFront giảm tải cho máy chủ gốc như thế nào khi phát hành GTA VI?](3.1-blog1/)
 
@@ -27,3 +27,9 @@ Một yêu cầu tìm sản phẩm có thể nhận mã 200 kèm trang giao di�
 Với cùng số lượt gọi, hai cấu hình cho ra dự toán 62,26 USD và 12,73 USD mỗi tháng. Tác giả phân tích bốn khoản giảm nhiều nhất và lý do chi phí DynamoDB lại tăng nhẹ.
 
 **Người đăng** Nguyễn Đoàn Trường Vĩ · [Xem bài gốc trên Facebook](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2360273931404232/)
+
+### [Blog 4 – Chuyển tác vụ định kỳ từ crontab trên EC2 sang EventBridge Scheduler và AWS Lambda](3.4-blog4/)
+
+Một báo cáo cần gửi lúc 8 giờ sáng lại xuất hiện ba lần trong hộp thư. Bài viết phân tích cách tách lịch khỏi máy EC2 và cách nhận diện một lần gửi lại khi Lambda hết thời gian chạy.
+
+**Người đăng** Dương Trung Nam · [Xem bài gốc trên Facebook](https://www.facebook.com/groups/awsstudygroupfcj/posts/2376039456494346/)
