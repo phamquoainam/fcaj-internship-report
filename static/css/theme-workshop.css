@@ -339,3 +339,57 @@ body[data-url*="/4-eventparticipated/"] #body-inner p:has(> img) + p > em:only-c
 body[data-url*="/4-eventparticipated/"] #body-inner td {
   vertical-align: top;
 }
+
+/* Keep each rating beside its criterion when the sidebar leaves little room. */
+body:is([data-url$="/6-self-evaluation/"], [data-url$="/7-feedback/"]) #body-inner {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 47.938em) {
+  body:is([data-url$="/6-self-evaluation/"], [data-url$="/7-feedback/"]) #body-inner h1 {
+    font-size: clamp(1.6rem, 7vw, 2.5rem);
+  }
+  body:is([data-url$="/6-self-evaluation/"], [data-url$="/7-feedback/"]) #body-inner .anchor {
+    display: none;
+  }
+}
+body[data-url$="/6-self-evaluation/"] #body-inner td {
+  vertical-align: top;
+}
+body[data-url$="/6-self-evaluation/"] #body-inner td a {
+  word-break: normal;
+}
+body[data-url$="/6-self-evaluation/"] #body-inner td:nth-child(2) {
+  font-weight: bold;
+  color: #283e5b;
+}
+@media (min-width: 68em) {
+  body[data-url$="/6-self-evaluation/"] #body-inner th:first-child { width: 22%; }
+  body[data-url$="/6-self-evaluation/"] #body-inner th:nth-child(2) { width: 14%; }
+}
+@media (max-width: 67.99em) {
+  body[data-url$="/6-self-evaluation/"] #body-inner :is(table, tbody) {
+    display: block;
+    border: 0;
+  }
+  body[data-url$="/6-self-evaluation/"] #body-inner thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  body[data-url$="/6-self-evaluation/"] #body-inner tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    margin-bottom: 1rem;
+    border: 1px solid #d9e1e9;
+  }
+  body[data-url$="/6-self-evaluation/"] #body-inner td {
+    border: 0;
+    background: #f4f7fa;
+  }
+  body[data-url$="/6-self-evaluation/"] #body-inner td:last-child {
+    grid-column: 1 / -1;
+    background: #fff;
+  }
+}

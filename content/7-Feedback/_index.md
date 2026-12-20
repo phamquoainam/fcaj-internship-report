@@ -1,47 +1,35 @@
 ---
 title: "Sharing and Feedback"
-date: 2024-01-01
+date: 2026-12-20
 weight: 7
 chapter: false
 pre: " <b> 7. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
+### What stayed with me from FCAJ
 
-> Here, you can freely share your personal opinions about your experience participating in the First Cloud AI Journey program. This will help the FCAJ team improve any shortcomings based on the following aspects:
+At [FCAJ Community Day](../4-eventparticipated/4.2-event2/), the artwork on the cards first caught my eye during the game demo by Khang and her team. What stayed with me was her account of the problems they found in their original design and how they changed the architecture. Looking at the finished diagram alone, I would have missed the decisions they had to revisit along the way.
 
-### Overall Evaluation
+That made me think about how I usually present my own projects. I tend to spend most of the demo showing features that work. Now I also want to explain where I got stuck, what I tried and which results led me to my final choice.
 
-**1. Working Environment**  
-The working environment is very friendly and open. FCAJ members are always willing to help whenever I encounter difficulties, even outside working hours. The workspace is tidy and comfortable, helping me focus better. However, I think it would be nice to have more social gatherings or team bonding activities to strengthen relationships.
+I also changed one habit when coding with AI. After learning about **spec-driven development** at [AWS Cloud and AI Day](../4-eventparticipated/4.1-event1/), I started writing down requirements before asking AI for help. I tried this on personal projects, then on university assignments and eventually on OmniInbox. “Let an agent claim a conversation” seemed clear enough until I pictured two agents looking at the same conversation. If one claims it first, what should the other see? Writing out that scenario gave me something specific to check when reviewing the code AI suggested.
 
-**2. Support from Mentor / Team Admin**  
-The mentor provides very detailed guidance, explains clearly when I don’t understand, and always encourages me to ask questions. The admin team supports administrative tasks, provides necessary documents, and creates favorable conditions for me to work effectively. I especially appreciate that the mentor allows me to try and solve problems myself instead of just giving the answer.
+### How satisfied I am with the programme
 
-**3. Relevance of Work to Academic Major**  
-The tasks I was assigned align well with the knowledge I learned at university, while also introducing me to new areas I had never encountered before. This allowed me to both strengthen my foundational knowledge and gain practical skills.
+I am **very satisfied** with FCAJ. I particularly valued talking to mentors and students from other universities about learning AWS, dividing up work and dealing with difficulties on a team project. When I study on my own, I can follow a lab step by step. When a demo is approaching and several scenarios remain untested, I want to hear how other teams decide what to test first. I hope future sessions continue to make time for the difficult decisions teams face during a project.
 
-**4. Learning & Skill Development Opportunities**  
-During the internship, I learned many new skills such as using project management tools, teamwork skills, and professional communication in a corporate environment. The mentor also shared valuable real-world experiences that helped me better plan my career path.
+### What I would improve
 
-**5. Company Culture & Team Spirit**  
-The company culture is very positive: everyone respects each other, works seriously but still keeps things enjoyable. When there are urgent projects, everyone works together and supports one another regardless of their position. This made me feel like a real part of the team, even as an intern.
+If I could suggest just one change, it would be to **pair each topic with a hands-on lab in a study guide from day one**. I spent quite a while matching Skill Builder lessons to AWS Study Group videos and AWS documentation. I would pair each lab with a short reading and a question to check my understanding. For example, after a lab on SQS, could I find a message that failed processing and verify that the next attempt succeeded?
 
-**6. Internship Policies / Benefits**  
-The company provides an internship allowance and offers flexible working hours when needed. In addition, having the opportunity to join internal training sessions is a big plus.
+Three other changes would help new interns plan their work.
 
----
+- **Show when each Cloud Journey lab was last checked.** If a setting has a new name or a button has moved in the AWS Console, a note beside the old screenshot would reassure learners that they are on the right track until the image is updated.
+- **Share one calendar for the internship.** I would include team formation, the Proposal deadline, Workshop completion and the individual report deadline. Highlighting any dates that change would help teams reassign work in time.
+- **Walk through examples of how reports are assessed at orientation.** A Daily Worklog entry with sources and an example of acceptable proof of attendance would show interns what to save from the first week. A checklist could also identify team and individual work, required and extra-credit items, and where to submit each one.
 
-### Additional Questions
-- What did you find **most satisfying** during your internship?  
-- What do you think the company **should improve** for future interns?  
-- If recommending to a friend, would you **suggest they intern here**? Why or why not?  
+### Would I recommend FCAJ to friends?
 
----
+**Yes.** I would recommend FCAJ to friends who have built web applications and want to understand what happens after deployment on AWS. My advice before they start would be to keep screenshots of the attempts that failed, too. A few lines about what they tried and what changed can help them explain why their team chose its architecture. Those notes tell the part of the story that is hard to see in the finished diagram.
 
-### Suggestions & Expectations
-- Do you have any suggestions to improve the internship experience?  
-- Would you like to continue this program in the future?  
-- Any other comments (free sharing):
+Thank you to the organisers, mentors and fellow students who took the time to share their experiences with me throughout the internship.
