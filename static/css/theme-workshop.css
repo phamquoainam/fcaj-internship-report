@@ -406,24 +406,6 @@ body[data-url$="/6-self-evaluation/"] #body-inner td:nth-child(2) {
   font-size: clamp(1.65rem, 5cqi, 2.65rem);
   line-height: 1.2;
 }
-#body .report-home h2 {
-  font-size: 1.45rem;
-  line-height: 1.25;
-  color: #283e5b !important;
-  border-left: 4px solid #ff9900;
-  padding-left: .7rem;
-  margin: 0 0 1rem;
-}
-.report-home section {
-  padding-block: 1.4rem;
-  border-top: 1px solid #d9e1e9;
-}
-.report-home dl { margin: 0; line-height: 1.55; }
-.report-home dl > div + div { margin-top: .65rem; }
-.report-home dt, .report-home dd { display: inline; margin: 0; }
-.report-home dt { font-weight: 600; color: #40546a; }
-.report-home dt::after { content: ":"; }
-.report-home a { color: #235e99; }
 #body .report-home img.student-photo {
   display: block;
   width: 500px;
@@ -431,6 +413,3 @@ body[data-url$="/6-self-evaluation/"] #body-inner td:nth-child(2) {
   height: auto;
   margin: 0 auto 1.5rem;
 }
-.report-home nav { padding-top: 1.4rem; border-top: 1px solid #d9e1e9; }
-.report-home ol { padding-left: 1.6rem; margin: 0; }
-.report-home li { padding: .22rem 0 .22rem .25rem; }

@@ -1,7 +1,7 @@
 {{ partial "header.html" . }}
 {{- $vi := eq .Language.Lang "vi" -}}
 {{- $student := .Site.Data.student -}}
-{{- $format := cond $vi "02/01/2006" "2 January 2006" -}}
+{{- $format := "02/01/2006" -}}
 {{- $photo := (resources.Get "pham-hoai-nam.jpg").Resize "720x jpg q88" -}}
 <span id="sidebar-toggle-span">
   <a href="#" id="sidebar-toggle" data-sidebar-toggle=""><i class="fas fa-bars"></i> {{ cond $vi "Danh mục" "Menu" }}</a>
@@ -9,26 +9,23 @@
 <article class="report-home">
   <h1>{{ .Title }}</h1>
   <section>
-    <h2>{{ cond $vi "Thông tin sinh viên" "Student Information" }}</h2>
-    <dl>
-      <div><dt>{{ cond $vi "Họ và tên" "Full name" }}</dt> <dd><strong>{{ .Site.Params.author }}</strong></dd></div>
-      <div><dt>{{ cond $vi "Số điện thoại" "Phone" }}</dt> <dd><a href="tel:{{ $student.phone }}">{{ $student.phone }}</a></dd></div>
-      <div><dt>Email</dt> <dd><a href="mailto:{{ $student.email }}">{{ $student.email }}</a></dd></div>
-      <div><dt>{{ cond $vi "Trường" "University" }}</dt> <dd>{{ .Params.university }}</dd></div>
-      <div><dt>{{ cond $vi "Ngành" "Major" }}</dt> <dd>{{ .Params.major }}</dd></div>
-      <div><dt>{{ cond $vi "Chuyên ngành" "Specialization" }}</dt> <dd>{{ .Params.specialization }}</dd></div>
-      <div><dt>{{ cond $vi "Lớp" "Class" }}</dt> <dd>{{ $student.class }}</dd></div>
-      <div><dt>{{ cond $vi "Nhóm" "Team" }}</dt> <dd>{{ $student.team }}</dd></div>
-      <div><dt>{{ cond $vi "Công ty" "Company" }}</dt> <dd>{{ .Params.company }}</dd></div>
-      <div><dt>{{ cond $vi "Vị trí" "Position" }}</dt> <dd>{{ .Params.position }}</dd></div>
-      <div><dt>{{ cond $vi "Người hướng dẫn" "Supervisor" }}</dt> <dd>{{ $student.supervisor }}</dd></div>
-      <div><dt>{{ cond $vi "Thời gian thực tập" "Internship dates" }}</dt> <dd>{{ time.Format $format $student.start }} – {{ time.Format $format $student.end }}</dd></div>
-    </dl>
+    <h3 id="student-information">{{ cond $vi "Thông tin sinh viên" "Student Information" }}:</h3>
+    <p>&emsp; <strong>{{ cond $vi "Họ và tên" "Full Name" }}:</strong> {{ .Site.Params.author }}</p>
+    <p>&emsp; <strong>{{ cond $vi "Số điện thoại" "Phone Number" }}:</strong> <a href="tel:{{ $student.phone }}">{{ $student.phone }}</a></p>
+    <p>&emsp; <strong>Email:</strong> <a href="mailto:{{ $student.email }}">{{ $student.email }}</a></p>
+    <p>&emsp; <strong>{{ cond $vi "Trường" "University" }}:</strong> {{ .Params.university }}</p>
+    <p>&emsp; <strong>{{ cond $vi "Ngành" "Major" }}:</strong> {{ .Params.major }}</p>
+    <p>&emsp; <strong>{{ cond $vi "Chuyên ngành" "Specialization" }}:</strong> {{ .Params.specialization }}</p>
+    <p>&emsp; <strong>{{ cond $vi "Lớp" "Class" }}:</strong> {{ $student.class }}</p>
+    <p>&emsp; <strong>{{ cond $vi "Công ty thực tập" "Internship Company" }}:</strong> {{ .Params.company }}</p>
+    <p>&emsp; <strong>{{ cond $vi "Vị trí thực tập" "Internship Position" }}:</strong> {{ .Params.position }}</p>
+    <p>&emsp; <strong>{{ cond $vi "Người hướng dẫn" "Supervisor" }}:</strong> {{ $student.supervisor }}</p>
+    <p>&emsp; <strong>{{ cond $vi "Thời gian thực tập" "Internship Duration" }}:</strong> {{ cond $vi "Từ" "From" }} {{ time.Format $format $student.start }} {{ cond $vi "đến" "to" }} {{ time.Format $format $student.end }}</p>
   </section>
   <img class="student-photo" src="{{ $photo.RelPermalink }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}"
        alt="{{ cond $vi "Chân dung" "Portrait of" }} {{ .Site.Params.author }}">
   <nav aria-labelledby="report-contents">
-    <h2 id="report-contents">{{ cond $vi "Nội dung báo cáo" "Report Content" }}</h2>
+    <h3 id="report-contents">{{ cond $vi "Nội dung báo cáo" "Report Content" }}</h3>
     <ol>
       {{ range .Sections.ByWeight }}
         <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
