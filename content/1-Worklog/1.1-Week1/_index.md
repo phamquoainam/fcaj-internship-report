@@ -1,57 +1,43 @@
 ---
 title: "Week 1 Worklog"
-date: 2024-01-01
+date: 2026-10-01
 weight: 1
 chapter: false
 pre: " <b> 1.1. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+### Week 1 Objectives
 
-### Week 1 Objectives:
+- Get familiar with First Cloud AI Journey and the AWS Study Group labs.
+- Learn to secure an account, find services and check costs before a lab.
+- Read a small architecture diagram and explain how a user reaches the application.
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+### Tasks to be carried out this week
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Day | Task | Start Date | Completion Date | Reference Material |
+| :---: | --- | :---: | :---: | --- |
+| Thu | - Review the internship requirements, worklog format and AWS account setup guide.<br>- Study Compute & Networking in HCMUTE’s Head in the Cloud programme.<br>&emsp;+ Compare service models and management responsibilities.<br>&emsp;+ Read the AWS symbols on a sample diagram. | 01/10/2026 | 01/10/2026 | [First Cloud Journey Kick off 2024](https://www.youtube.com/watch?v=AQlsd0nWdZk&list=PLahN4TLWtox2a3vElknwzU_urND8hLn1i)<br>[Head in the Cloud · HCMUTE](https://docs.google.com/spreadsheets/d/1dEtP3sYTaaOk0xDScSW3qLZTFD5DSaxsFkm8utMNKKQ/edit?gid=0#gid=0)<br>[FCAJ · AWS account](https://000001.awsfcaj.com/)<br>[Cloud models](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html)<br>[AWS Architecture Icons](https://aws.amazon.com/architecture/icons/) |
+| Fri | - Explore the AWS Management Console and check the account and Region.<br>&emsp;+ Review MFA, credits, billing and budget alerts.<br>&emsp;+ Consider how resource tags help with post-lab checks.<br>- Explore Amazon Bedrock through a customer feedback summary example. | 02/10/2026 | 02/10/2026 | [Video · AWS tools](https://www.youtube.com/watch?v=2PQYqH_HkXw&list=PLahN4TLWtox2a3vElknwzU_urND8hLn1i&index=8)<br>[Video · MFA](https://www.youtube.com/watch?v=1dG5xutGbr4&list=PLahN4TLWtox2a3vElknwzU_urND8hLn1i&index=12)<br>[FCAJ · AWS Budgets](https://000007.awsfcaj.com/)<br>[Video · Cost & support](https://www.youtube.com/watch?v=IY61YlmXQe8&list=PLahN4TLWtox2a3vElknwzU_urND8hLn1i&index=9)<br>[Tag Editor](https://docs.aws.amazon.com/tag-editor/latest/userguide/tag-editor.html)<br>[Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html) |
 
+### Week 1 Achievements
 
-### Week 1 Achievements:
+- In the **1 October Compute & Networking session** at HCMUTE, I practised reading a website architecture diagram. I started with one question. Where does a request go between entering a URL and seeing the page?
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+- I traced the request from the browser to the entry point, the server and the data store.
 
-* Successfully created and configured an AWS Free Tier account.
+    - I distinguish AWS Cloud, Region, VPC and Availability Zone boundaries from service icons. Each connection should indicate who initiates the request and what data moves.
+    - When reading a draw.io diagram, I check the names against AWS Architecture Icons. A connection I cannot explain gives me a question for the next lab.
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+- I learned when to use the **root user** and when to use a **day-to-day identity**.
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
+    - The root user is reserved for specific account operations. MFA adds a sign-in check.
+    - For labs, I need an identity with permissions appropriate to the task.
 
-* Used AWS CLI to perform basic operations such as:
+- I could interpret the **Billing** console.
 
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
+    - Credits show the balance available for eligible charges.
+    - To see what a lab actually cost, I need the breakdown by service and billing period.
 
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+- Tags such as `Project` and `Environment` help with post-lab cleanup. AWS Resource Groups Tag Editor can locate supported resources by tag and Region. I still need to check individual services for anything untagged.
+
+- I found it useful to follow an AWS Study Group video and lab, then change one assumption at a time with ChatGPT. For a site serving just HTML and images, I would consider static hosting before committing to an always-on server.

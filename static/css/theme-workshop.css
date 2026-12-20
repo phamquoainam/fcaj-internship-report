@@ -249,25 +249,40 @@ div.notices.info p {
   white-space: normal;
 }
 
-/* Keep wide evidence tables and long endpoint names inside workshops and blog posts. */
-body:is([data-url*="/5-workshop/"], [data-url*="/3-blogsposted/"]) #body-inner table {
+/* Keep wide evidence tables and long endpoint names inside reports. */
+body:is([data-url*="/1-worklog/"], [data-url*="/5-workshop/"], [data-url*="/3-blogsposted/"]) #body-inner table {
   display: block;
   max-width: 100%;
   overflow-x: auto;
 }
 
-body:is([data-url*="/5-workshop/"], [data-url*="/3-blogsposted/"]) #body-inner :not(pre) > code {
+body:is([data-url*="/1-worklog/"], [data-url*="/5-workshop/"], [data-url*="/3-blogsposted/"]) #body-inner :not(pre) > code {
   white-space: normal;
   overflow-wrap: anywhere;
 }
 
 @media (max-width: 48rem) {
-  body:is([data-url*="/5-workshop/"], [data-url*="/3-blogsposted/"]) #body-inner {
+  body:is([data-url*="/1-worklog/"], [data-url*="/5-workshop/"], [data-url*="/3-blogsposted/"]) #body-inner {
     overflow-wrap: anywhere;
   }
 
-  body:is([data-url*="/5-workshop/"], [data-url*="/3-blogsposted/"]) #body-inner .anchor {
+  body:is([data-url*="/1-worklog/"], [data-url*="/5-workshop/"], [data-url*="/3-blogsposted/"]) #body-inner .anchor {
     position: static;
     display: inline-block;
   }
+}
+
+/* Keep the five-column worklog readable on narrow screens. */
+body[data-url*="/1-worklog/"] #body-inner > table:first-of-type td {
+  vertical-align: top;
+}
+body[data-url*="/1-worklog/"] #body-inner > table:first-of-type td:nth-child(2) {
+  min-width: 18rem;
+  width: 45%;
+}
+body[data-url*="/1-worklog/"] #body-inner > table:first-of-type td:nth-child(5) {
+  min-width: 11rem;
+}
+body[data-url*="/1-worklog/"] #body-inner > table:first-of-type td:is(:nth-child(3), :nth-child(4)) {
+  white-space: nowrap;
 }
