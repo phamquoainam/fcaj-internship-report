@@ -6,38 +6,38 @@ chapter: false
 pre: " <b> 7. </b> "
 ---
 
-Những tuần đầu ở FCAJ, có hôm em mất khá nhiều thời gian chỉ để chọn xem mình nên học gì tiếp theo. Một chủ đề có cả bài trên Skill Builder, video của AWS Study Group, bài thực hành trên Cloud Journey và rất nhiều tài liệu để đọc thêm. Em thích được tự sắp xếp việc học, nhưng cũng phải mất một thời gian em mới biết lúc nào nên dừng xem video, mở AWS Console lên và tự thử.
+Có hai bài thực hành trong [AWS Cloud Quest](../1-worklog/1.3-week3/) mà em vẫn nhớ vì chúng khiến em suy nghĩ theo hai hướng khác nhau. Với trang thông tin sóng biển, chỉ cần lưu và phục vụ vài tệp tĩnh là đã đáp ứng được nhu cầu. Sang bài thay thế máy chủ gặp sự cố, em lại phải nghĩ xem ai sẽ phát hiện máy hỏng và người dùng sẽ được chuyển sang máy nào.
 
-Dần dần, em tìm được cách học hợp với mình. Làm xong một bài lab, em thử thay đổi một yêu cầu nhỏ. Chẳng hạn, nếu trang web chỉ có vài tệp HTML và hình ảnh thì em có cần giữ cả một máy chủ chạy suốt ngày không? Một câu hỏi như vậy giúp em biết mình nên đọc tiếp phần nào. Còn những chỗ có nhiều cách làm đều hợp lý, em thích đem ra trao đổi với mọi người.
+Từ những bài tập nhỏ ấy, em hay nghĩ đến các đồ án mình từng làm ở trường. Nếu ngày mai có khách hàng thật sử dụng ứng dụng mỗi ngày, em sẽ phải thay đổi những gì? Đó cũng là lý do em đặc biệt quan tâm đến cách các doanh nghiệp lớn chuyển đổi và vận hành hệ thống trên AWS.
 
-### Những buổi học ở văn phòng
+### Từ câu chuyện của doanh nghiệp đến cách em làm đồ án
 
-Trong 10 buổi lên văn phòng, điều em mong nhất là có dịp ngồi lại với các bạn ở những trường khác. Cùng học AWS, mỗi bạn lại có cách chọn tài liệu, làm lab và sắp xếp thời gian riêng. Nghe các bạn kể về cách học của mình, em có thêm ý tưởng để thử khi về nhà. Em cũng thấy thoải mái hơn khi nói ra những chỗ mình chưa hiểu.
+Ngay trước kỳ thực tập, tại [AWS Cloud and AI Day](../4-eventparticipated/4.1-event1/), em được nghe về quá trình chuyển đổi của Techcombank và cách TCBS đưa AI vào quy trình phát triển phần mềm. Em chú ý đến một chi tiết khá gần với việc làm đồ án nhóm. Khi một người tiếp nhận công việc của người khác, họ có thể tìm lại yêu cầu ban đầu, những quyết định đã thống nhất và phần việc còn dang dở ở đâu?
 
-Em nhớ nhất những lần nghe các anh chị mentor chia sẻ về cách tự học AWS và phân chia công việc trong nhóm. Trong một bài lab, em thường biết trước mình cần làm những bước nào. Khi làm chung với các bạn, có những việc em phải tự cân nhắc. Nếu chỉ còn một buổi trước khi demo, cả nhóm nên dành thời gian kiểm tra phần nào trước? Đó là những lúc em thấy kinh nghiệm của người đã từng ở trong hoàn cảnh ấy rất quý.
+Em thử áp dụng cách viết đặc tả được giới thiệu trong phần trình bày về Kiro, trước hết ở dự án cá nhân, sau đó trong đồ án ở trường. Em ghi lại yêu cầu và một ví dụ về kết quả mong đợi trước khi viết code. Vài ngày sau quay lại, em vẫn nhớ vì sao mình chọn cách làm ấy. Khi làm chung, các bạn cũng có thể góp ý ngay trên cùng một ví dụ trước khi cả nhóm bắt tay vào triển khai.
 
-### Những điều em mang về sau các buổi chia sẻ
+### Những điều em học được khi trao đổi với mọi người
 
-Ngay trước khi bắt đầu thực tập, em được nghe về cách viết đặc tả khi làm việc với AI tại [AWS Cloud and AI Day](../4-eventparticipated/4.1-event1/). Trước đây em hay nhờ AI viết thử rồi sửa yêu cầu nhiều lần. Khi tập mô tả tính năng trước khi viết code, em nhận ra có những lần mình phải sửa đi sửa lại vì chính em còn chưa quyết định người dùng cần gì.
+Trong 10 buổi lên văn phòng, em có dịp trao đổi với các anh chị mentor và các bạn ở những trường khác về cách tự học AWS và chia việc khi làm dự án. Những lần trao đổi ấy giúp em nhìn lại cách mình sắp xếp thời gian. Khi tự học, em có thể dành cả buổi để thử một dịch vụ vì tò mò. Khi làm chung, em cần biết bạn nào đang chờ kết quả của mình để ưu tiên phần đó trước.
 
-Đến [FCAJ Community Day](../4-eventparticipated/4.2-event2/), em nhớ anh Henry Duc Bui cho xem một trang HTML đơn giản để cả nhóm cùng bàn trước khi viết code. Em cũng thích nghe chị Khang kể vì sao nhóm làm game thẻ bài phải điều chỉnh thiết kế ban đầu. Từ đó, khi trao đổi với các bạn về một tính năng, em thường nghĩ xem mình có thể đưa ra ví dụ gì để cả nhóm dễ hình dung. Với giao diện, đó có thể là một bản phác thảo. Với API, đôi khi chỉ cần một yêu cầu mẫu và kết quả trả về.
+Sau phiên về SQS tại [FCAJ Community Day](../4-eventparticipated/4.2-event2/), em thử giải thích vì sao khách có thể đặt hàng thành công mà vẫn chưa nhận được email xác nhận. Từ đó, khi đọc sơ đồ, em tập dừng ở từng bước để hỏi việc gì đã hoàn tất và việc gì còn đang chờ. Hôm ấy em cũng thích nghe chị Khang kể về những lần nhóm phải sửa thiết kế game thẻ bài trước khi có được kiến trúc cuối cùng.
 
-Một kỷ niệm vui gần cuối kỳ là buổi [Cloud Mastery FPT](../4-eventparticipated/4.3-event3/). Em quét mã QR mãi vẫn không vào được minigame, đành ngồi giải các câu hỏi theo màn hình. Trung Nam thì vào được và còn lọt vào top 5. Em vừa mừng cho bạn vừa tiếc vì không được thi cùng. Đến giờ em vẫn nhớ câu hỏi về bốn tác vụ cùng chia tải. Mất một tác vụ thì ba tác vụ còn lại vẫn xử lý được hết yêu cầu, nhưng chẳng còn dư chỗ cho lượng truy cập tăng thêm. Trước đây, có lẽ em đã dừng lại ở đáp án “hệ thống vẫn chạy”. Hôm ấy em lại muốn biết nó còn chịu thêm được bao nhiêu.
+Đến buổi [Cloud Mastery FPT](../4-eventparticipated/4.3-event3/), em nhớ một câu hỏi rất ngắn. Bốn tác vụ, mỗi tác vụ xử lý tối đa 100 yêu cầu mỗi giây, đang cùng phục vụ 300 yêu cầu mỗi giây. Nếu một tác vụ dừng thì sao? Ba tác vụ còn lại vừa đủ sức xử lý, nhưng hệ thống đã hết công suất dự phòng. Từ đó, khi thấy hai Availability Zone trên một sơ đồ AWS, em muốn biết nếu mất một AZ, AZ còn lại có đủ sức gánh toàn bộ lưu lượng vào giờ cao điểm hay không.
 
-### Mức độ hài lòng và góp ý của em
+### Mức độ hài lòng và góp ý cho chương trình
 
-Em **rất hài lòng** với kỳ thực tập tại FCAJ. Đầu kỳ, em thường ở phía người đi tìm tài liệu, xem video và đặt câu hỏi. Đến khi tự đăng bài lên AWS Study Group VN, em mới thấy vui thế nào khi mình cũng có điều để chia sẻ với những bạn đang tự học giống em. Em mong chương trình tiếp tục dành thời gian cho những buổi trao đổi trực tiếp giữa sinh viên với các anh chị mentor.
+Em **rất hài lòng** với kỳ thực tập tại FCAJ. Điều em trân trọng nhất là sau ba tháng, em đã có cách tự học để tiếp tục theo đuổi mảng hạ tầng đám mây. Từ một vấn đề gặp trong đồ án, em biết tìm tài liệu, dựng một bài thử nhỏ rồi viết lại điều mình hiểu. Có những chỗ em tưởng đã nắm khá chắc, đến khi viết [bài đầu tiên để chia sẻ với cộng đồng](../3-blogsposted/3.1-blog1/) mới thấy mình cần đọc kỹ hơn.
 
-Nếu được góp ý cho khóa sau, em mong nhất là có **một lộ trình tự học ngắn gọn ngay từ tuần đầu**. Với mỗi chủ đề, chỉ cần gợi ý một bài lý thuyết, một bài lab đi kèm và một câu hỏi để các bạn tự kiểm tra xem mình đã hiểu đến đâu. Những tài liệu chuyên sâu có thể để riêng cho bạn nào muốn tìm hiểu thêm.
+Nếu có thể bổ sung một hoạt động cho khóa sau, em mong có **một buổi cùng mentor phân tích kiến trúc trước và sau khi một doanh nghiệp chuyển sang AWS**. Chỉ cần một tình huống đã ẩn thông tin nội bộ, nêu rõ vấn đề của hệ thống cũ, lượng truy cập và giới hạn ngân sách. Em muốn các nhóm được thử đề xuất phương án trước, sau đó nghe anh chị giải thích doanh nghiệp đã chọn gì, vì sao và kết quả sau khi vận hành có đúng như dự kiến hay không.
 
-Ngoài lộ trình học, em có thêm ba góp ý từ những lần mình còn lúng túng.
+Em cũng có ba góp ý nhỏ từ quá trình tự học và chuẩn bị báo cáo.
 
-- **Ghi ngày cập nhật trên từng bài lab.** Khi tên một tùy chọn trên AWS Console khác với ảnh hướng dẫn, em rất khó biết mình có làm sai bước nào không. Một dòng ghi chú ngay tại bước đó sẽ rất hữu ích cho người mới.
-- **Dùng chung một lịch cho các mốc quan trọng.** Nếu các mốc lập nhóm, nộp Proposal, hoàn thành Workshop và báo cáo cá nhân nằm cùng một chỗ, các nhóm sẽ dễ sắp xếp công việc hơn khi lịch thay đổi.
-- **Cho xem ví dụ về cách ghi nhận quá trình thực tập.** Ngay trong buổi đầu, em mong được xem một ngày Worklog có trích dẫn, một minh chứng sự kiện hợp lệ và hướng dẫn phần nào làm chung, phần nào mỗi bạn cần tự thực hiện. Một bảng ghi rõ mục bắt buộc, mục tính điểm cộng và nơi nộp cũng giúp các bạn dễ tự kiểm tra hơn.
+- **Ghép bài học với bài thực hành.** Mỗi chủ đề nên có một bài đọc, một bài lab đã ghi ngày cập nhật và một câu hỏi để người học tự kiểm tra.
+- **Tập hợp các mốc quan trọng vào một lịch chung.** Khi lịch lập nhóm, nộp Proposal, hoàn thành Workshop hay nộp báo cáo thay đổi, các nhóm sẽ dễ sắp xếp lại công việc.
+- **Minh họa yêu cầu báo cáo ngay từ đầu.** Một ngày Worklog có trích dẫn, một minh chứng sự kiện hợp lệ và hướng dẫn phần nào làm chung, phần nào làm riêng sẽ giúp sinh viên biết cần lưu lại những gì.
 
 ### Em có giới thiệu FCAJ cho bạn bè không?
 
-**Có.** Em sẽ giới thiệu FCAJ cho những bạn muốn tìm hiểu về điện toán đám mây nhưng còn phân vân nên bắt đầu từ đâu. Nếu có một lời nhắn cho các bạn, em sẽ khuyên mỗi lần lên văn phòng hãy mang theo một câu hỏi mà mình đã thử tìm hiểu ở nhà. Có khi từ câu hỏi ấy, mình lại quen thêm một người bạn cùng quan tâm đến chủ đề đó.
+**Có.** Em sẽ giới thiệu FCAJ cho những bạn đã làm đồ án và muốn hiểu sâu hơn về hạ tầng phía sau ứng dụng của mình. Em nghĩ một cách bắt đầu rất hay là mang theo sơ đồ của chính đồ án cũ. Sau ba tháng, hãy mở lại sơ đồ ấy và thử giải thích phần nào mình sẽ giữ, phần nào mình muốn thay đổi và dựa vào đâu để biết phương án mới tốt hơn.
 
-Em cảm ơn các anh chị trong ban tổ chức, các anh chị mentor và những người bạn đã cùng em học tập trong ba tháng vừa qua.
+Em cảm ơn các anh chị trong ban tổ chức, các anh chị mentor và những người bạn đã cùng em học tập trong suốt kỳ thực tập.
