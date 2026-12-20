@@ -23,9 +23,9 @@ Trong tài khoản AWS của bạn, vào **S3 → General purpose buckets → Cr
 
 ![Bật Block all public access khi tạo bucket](/images/5-Workshop/5-3-6/30-s3-create-bucket-ownership-and-block-public-access.png)
 
-## Các bước khi REST origin sẵn sàng
+## Tạo distribution sau khi có REST API ID
 
-1. Trong API Gateway, mở stage `prod` của REST API và sao chép **Invoke URL**. Dùng hostname không gồm `https://` hoặc `/prod` làm REST origin trong CloudFront; behavior `/prod/*` bên dưới chứa đường dẫn stage. Trong CloudFront, tạo distribution với bucket S3 làm default origin. Với origin này, chọn **Origin access control settings (recommended)**, tạo/chọn OAC ký yêu cầu và đặt default root object là `index.html`. Sau khi tạo distribution, áp dụng bucket policy CloudFront tạo cho distribution đó; giữ Block Public Access bật và kiểm tra policy chỉ cấp `s3:GetObject` cho distribution ARN. Lưu distribution ID và domain để dùng ở các bước sau.
+1. Lấy ID của REST API Regional ở 5.3.3. Tại Sydney, hostname là `<rest-api-id>.execute-api.ap-southeast-2.amazonaws.com`. Nếu đã có stage `prod`, đối chiếu với hostname của **Invoke URL**. Bỏ giao thức và đường dẫn stage. Trong CloudFront, tạo distribution với bucket S3 làm default origin. Với origin này, chọn **Origin access control settings (recommended)**, tạo/chọn OAC ký yêu cầu và đặt default root object là `index.html`. Sau khi tạo distribution, áp dụng bucket policy CloudFront tạo cho distribution đó; giữ Block Public Access bật và kiểm tra policy chỉ cấp `s3:GetObject` cho distribution ARN. Lưu distribution ID và domain để dùng ở các bước sau.
 
    ![Chọn gói Pay as you go](/images/5-Workshop/5-3-6/33-cloudfront-create-select-pay-as-you-go.png)
 
@@ -34,7 +34,7 @@ Trong tài khoản AWS của bạn, vào **S3 → General purpose buckets → Cr
    ![Chọn S3 origin và cấp CloudFront quyền truy cập bucket riêng tư](/images/5-Workshop/5-3-6/35-cloudfront-create-private-s3-origin.png)
 
    ![Rà soát cấu hình CloudFront trước khi tạo](/images/5-Workshop/5-3-6/37-cloudfront-review-before-creation.png)
-2. Thêm REST API làm origin thứ hai bằng hostname Invoke URL ở bước 1. Với behavior `/prod/*`, để trống Origin path vì đường dẫn behavior đã gồm stage `/prod`. Dùng HTTPS tới origin, cache policy `CachingDisabled` và origin request policy `AllViewerExceptHostHeader`. Chọn nhóm phương thức đầy đủ để hỗ trợ cả `POST`, `PATCH` và `OPTIONS`.
+2. Thêm REST API làm origin thứ hai bằng hostname ở bước 1. Với behavior `/prod/*`, để trống Origin path vì đường dẫn behavior đã gồm stage `/prod`. Dùng HTTPS tới origin, cache policy `CachingDisabled` và origin request policy `AllViewerExceptHostHeader`. Chọn nhóm phương thức đầy đủ để hỗ trợ cả `POST`, `PATCH` và `OPTIONS`.
 
    ![Chọn nhóm phương thức HTTP cho API behavior](/images/5-Workshop/5-3-6/47-cloudfront-prod-behavior-allowed-http-methods.png)
 
@@ -42,7 +42,7 @@ Trong tài khoản AWS của bạn, vào **S3 → General purpose buckets → Cr
 3. Gắn Web ACL có scope CloudFront vào distribution theo các bước WAF bên dưới. Thêm custom header `x-omni-origin-verify` vào REST API origin và đặt giá trị đọc từ SecureString `/omniinbox/prod/origin_verify_secret` của bạn. Xác minh các Lambda tương ứng kiểm tra header trước khi xử lý. Cognito và WebSocket dùng endpoint riêng. Ảnh ghi nhận distribution của nhóm và giá trị đã được che.
 
    ![Cấu hình custom header x-omni-origin-verify trên REST API origin của CloudFront (đã che giá trị bí mật)](/images/5-Workshop/5-3-6/43-cloudfront-api-origin-custom-header.png)
-4. Đặt `VITE_REST_API_URL` của frontend thành `https://<cloudfront-domain-cua-ban>/prod`, cập nhật `ALLOWED_ORIGIN` trên các REST Lambda thành chính xác website origin CloudFront và tải bản build frontend lên gốc bucket S3. Frontend dùng hash navigation. Giữ mã và nội dung lỗi API; không dùng quy tắc toàn distribution đổi `403/404` thành `index.html` với HTTP `200`.
+4. Đặt `ALLOWED_ORIGIN` cho Ingest, API và Outbound thành `https://<cloudfront-domain>`, không kèm đường dẫn hay dấu gạch chéo cuối. Dùng `https://<cloudfront-domain>/prod` cho `VITE_REST_API_URL` ở 5.3.5. Portal dùng hash navigation. Giữ nguyên mã và nội dung lỗi API, tránh cấu hình chuyển mọi lỗi 403/404 thành HTTP 200 kèm `index.html`.
 
    ![S3 báo tải bản build thành công](/images/5-Workshop/5-3-6/54-s3-frontend-upload-succeeded.png)
 
@@ -52,7 +52,7 @@ Trong tài khoản AWS của bạn, vào **S3 → General purpose buckets → Cr
 
 Trong phần này, bạn sẽ tạo Web ACL để bảo vệ giao diện web, REST API và webhook Telegram của OmniInbox. Web ACL là tập hợp các quy tắc AWS WAF áp dụng cho những yêu cầu đi qua CloudFront.
 
-Trước khi bắt đầu, hãy kiểm tra lại distribution đã tạo ở đầu mục **5.3.6**. Các tệp giao diện ở mục **5.3.5** cần có trong bucket S3 và đường dẫn `/prod/*` cần trỏ đến REST API ở mục **5.3.3**. Các tên nút dưới đây tương ứng với giao diện AWS Console tiếng Anh.
+Kiểm tra distribution có hai origin và behavior `/prod/*` trỏ tới REST API. Bạn có thể gắn Web ACL trước khi tải giao diện. Chỉ chạy E03 ở bước 6 sau khi S3 có `index.html` và CloudFront đã cập nhật xong.
 
 ### 1. Xác định distribution cần bảo vệ
 
@@ -356,7 +356,9 @@ Yêu cầu đến API và webhook Telegram có thể chứa token trong các tr�
 
 ### 6. Kiểm tra một yêu cầu hợp lệ và một yêu cầu bị chặn (E03)
 
-Trên distribution thử nghiệm của nhóm, gửi hai yêu cầu GET tới cùng tệp với cùng `User-Agent`. Thay tên miền mẫu bằng tên miền CloudFront của bạn. Chuỗi ASCII sau dấu `?` gồm cả `q=`.
+Nếu đang tạo hạ tầng lần đầu, tạm dừng tại đây. Quay lại [bước 5 của 5.3.3](../3-lambda-rest-api/) để cấu hình CORS và triển khai REST. Hoàn tất 5.3.4 và [tải frontend ở 5.3.5](../5-frontend/) rồi mới thử hai yêu cầu dưới đây.
+
+Trên distribution thử nghiệm của bạn, gửi hai yêu cầu GET tới cùng tệp với cùng `User-Agent`. Thay tên miền mẫu bằng tên miền CloudFront của bạn. Chuỗi ASCII sau dấu `?` gồm cả `q=`.
 
 ```powershell
 $url = 'https://YOUR-DISTRIBUTION.cloudfront.net/index.html'

@@ -16,6 +16,8 @@ In this lab, you will create two staff accounts for OmniInbox, store three secre
 
 ## 1. Create staff accounts in Amazon Cognito
 
+<!-- Workshop screenshots: capture the screen for each step and highlight the control named in alt. Save each PNG at its src path under static/. Both language versions share the same images. When adding screenshots, redact the account ID in ARNs and keep passwords, parameter values, and the bot token out of the frame. -->
+
 ### Open Amazon Cognito
 
 Open the [AWS Management Console](https://console.aws.amazon.com/) and sign in with the workshop account from section 5.2. The button names below match the English-language console.

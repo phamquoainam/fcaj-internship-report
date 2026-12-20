@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 3. </b> "
 ---
 
-Members of the OmniInbox team shared these three posts in AWS Study Group VN. The first two explore how CloudFront delivers files and handles API responses. In the third, I use AWS Pricing Calculator to compare two configurations for a serverless backend.
+Members of the OmniInbox team shared these three posts in AWS Study Group VN. The first two explore how CloudFront delivers files and handles API responses. In the third, Truong Vi uses AWS Pricing Calculator to compare two configurations for a serverless backend.
 
 ### [Blog 1 – How does CloudFront reduce origin load during a game release like GTA VI?](3.1-blog1/)
 
@@ -22,6 +22,6 @@ A product request can return a web page with status 200 even though the API repo
 
 ### [Blog 3 – Optimizing a serverless backend for 3 million requests per month](3.3-blog3/)
 
-For the same request volume, two configurations yielded monthly estimates of USD 62.26 and USD 12.73. I explain the four largest savings and why DynamoDB costs increased slightly.
+For the same request volume, two configurations yielded monthly estimates of USD 62.26 and USD 12.73. The author explains the four largest savings and why DynamoDB costs increased slightly.
 
 **Posted by** Nguyen Doan Truong Vi · [Read the original post on Facebook](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2360273931404232/)

@@ -8,7 +8,8 @@ Chỉnh bản tiếng Anh trong `_index.md` và bản tiếng Việt trong `_ind
 
 - `content/_index*` chứa hồ sơ mẫu. Thay thông tin và `static/images/avatar.png` trước khi nộp.
 - `content/1-Worklog` giữ 12 tuần. Các mục 4, 6 và 7 dành cho sự kiện, tự đánh giá và góp ý cá nhân.
-- Các mục 2, 3 và 5 theo [bản chung của Trường Vĩ](https://truongvi-ute.github.io/fcaj-workshop-report/). Giữ tên người đăng trên từng bài blog. Ảnh nhóm nằm trong `static/images/` theo từng mục, dữ liệu kiểm thử nằm trong `static/evidence/`.
+- Mục 2 và 5 dùng nguồn nhóm trong `OmniInbox/docs/report/`. Chỉ đồng bộ các trang đã hoàn thiện từ 5.1 đến 5.6 cùng ảnh và CSV được liên kết trong `static/`.
+- Mục 3 giữ thứ tự và tác giả theo [trang của Trường Vĩ](https://truongvi-ute.github.io/fcaj-workshop-report/3-blogsposted/), dùng bản phân tích chi tiết của Nhật Anh theo thứ tự 3, 2, 1. Ảnh nhóm nằm trong `static/images/` theo từng mục, dữ liệu kiểm thử nằm trong `static/evidence/`.
 - Theme Learn được lưu trực tiếp trong `themes/`. Ưu tiên tùy chỉnh tại `layouts/` và `static/`.
 
 ## Chạy thử và xuất bản

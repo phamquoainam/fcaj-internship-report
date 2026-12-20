@@ -16,6 +16,8 @@ Trong phần này, bạn sẽ tạo hai tài khoản để nhân viên đăng nh
 
 ## 1. Tạo tài khoản nhân viên trong Amazon Cognito
 
+<!-- Ảnh thực hành: chụp đúng màn hình của từng bước và khoanh chi tiết nêu trong alt. Lưu tệp PNG theo đường dẫn src dưới static/. Hai bản ngôn ngữ dùng chung ảnh. Khi bổ sung ảnh minh họa, hãy che Account ID trong ARN và giữ mật khẩu, giá trị tham số cùng bot token ở ngoài khung hình. -->
+
 ### Mở Amazon Cognito
 
 Mở [AWS Management Console](https://console.aws.amazon.com/) và đăng nhập bằng tài khoản thực hành ở mục 5.2. Các tên nút dưới đây tương ứng với giao diện Console tiếng Anh.

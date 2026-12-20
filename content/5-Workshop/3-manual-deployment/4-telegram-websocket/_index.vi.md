@@ -17,13 +17,13 @@ Kết nối Telegram với OmniInbox theo hai chiều và cập nhật hội tho
 
 ## Các bước đã thực hiện
 
-1. **Chuẩn bị bot.** Tạo bot qua BotFather và kiểm tra nhận, gửi bằng Telegram Bot API trước khi tích hợp AWS. Trong tài khoản của bạn, lưu token vào Parameter Store dưới dạng `SecureString` bậc Standard; dùng đường dẫn tham số được tham chiếu bởi `TELEGRAM_TOKEN_SSM_PATH`. Ảnh chuẩn bị cho mục 5.3.1 ghi lại phiên bản tham số của nhóm với giá trị được ẩn.
+1. **Kiểm tra bot.** Dùng bot đã tạo ở 5.2 và tham số `SecureString` ở 5.3.1. Đối chiếu đường dẫn của `TELEGRAM_TOKEN_SSM_PATH` với quyền đọc của Outbound. Chỉ dùng bot thử do bạn quản lý.
 
    ![Tạo bot qua BotFather](/images/5-Workshop/5-3-4/01-telegram-botfather-bot-created.png)
-2. **Tạo Lambda WebSocket.** Tạo `omni-ws-handler` với Node.js 22.x, arm64, bộ nhớ 256 MB, timeout 10 giây, handler `index.handler` và role `omni-ws-role`. Đặt `IDEMPOTENCY_TABLE=OmniIdempotency` để dùng vé và `WS_CONNECTIONS_TABLE=OmniWSConnections` để lưu kết nối. Sau khi deploy code, gọi Lambda với sự kiện `$connect` không có ticket và nhận `401 Missing ticket`.
+2. **Kiểm tra Lambda WebSocket.** Kiểm tra cấu hình của `omni-ws-handler` với Node.js 22.x, arm64, bộ nhớ 256 MB, timeout 10 giây, handler `index.handler` và role `omni-ws-role`. Đặt `IDEMPOTENCY_TABLE=OmniIdempotency` để dùng vé và `WS_CONNECTIONS_TABLE=OmniWSConnections` để lưu kết nối. Sau khi deploy code, gọi Lambda với sự kiện `$connect` không có ticket và nhận `401 Missing ticket`.
 
    ![Màn hình tạo Lambda WebSocket](/images/5-Workshop/5-3-4/04-lambda-ws-handler-create-form.png)
-3. **Tạo WebSocket API.** Trong API Gateway, tạo `OmniInbox-WebSocket-API` với biểu thức `$request.body.action`. Gắn `$connect`, `$disconnect` và `$default` vào cùng Lambda. Bật two-way communication trên `$default` để client có thể nhận phản hồi từ Lambda, rồi deploy lại stage `prod`. Ở **Stages → prod**, đã cấu hình throttling **Rate 20 request/giây** và **Burst 40**, đồng thời bật **CloudWatch logs** (`Errors and info logs`), tắt **Data tracing** (tránh ghi ticket trong query string), và bật **Custom access logging** định dạng JSON trỏ tới log group `/aws/apigateway/omniinbox-ws-api-prod` (retention 7 ngày).
+3. **Tạo WebSocket API.** Trong API Gateway, tạo `OmniInbox-WebSocket-API` với biểu thức `$request.body.action`. Gắn `$connect`, `$disconnect` và `$default` vào cùng Lambda. Bật two-way communication trên `$default` để client có thể nhận phản hồi từ Lambda, rồi deploy lại stage `prod`. Tạo hoặc dùng lại nhóm log WebSocket theo [5.3.7](../7-monitoring-cloudtrail/). Ở **Stages → prod**, đặt throttling **Rate 20 request/giây** và **Burst 40**, đồng thời bật **CloudWatch logs** (`Errors and info logs`), tắt **Data tracing** (tránh ghi ticket trong query string), và bật **Custom access logging** định dạng JSON trỏ tới log group `/aws/apigateway/omniinbox-ws-api-prod` (retention 7 ngày).
 
    ![Cấu hình biểu thức chọn route](/images/5-Workshop/5-3-4/20-websocket-create-api-route-selection-expression.png)
 
@@ -35,7 +35,7 @@ Kết nối Telegram với OmniInbox theo hai chiều và cập nhật hội tho
 
    ![Stage prod sau khi bật throttling Rate 20 Burst 40 và access logging](/images/5-Workshop/5-3-4/28-websocket-prod-stage-throttling-and-logging.png)
 4. **Xác minh API.** Dùng URL WebSocket của bạn (`wss://<api-id>.execute-api.<region>.amazonaws.com/<stage>`) và endpoint quản lý (`https://<api-id>.execute-api.<region>.amazonaws.com/<stage>`) trong cấu hình frontend và biến môi trường Lambda tương ứng. Tìm API ID và stage trong API Gateway. Trong lần thử của nhóm, kết nối thiếu ticket trả HTTP `401`; hãy kiểm tra lại trên môi trường của bạn và ghi kết quả.
-5. **Chuẩn bị Lambda outbound.** Nếu chưa tạo ở mục 5.3.3, tạo `omni-outbound-sender` với bộ nhớ 256 MB và timeout 15 giây. Đặt biến môi trường theo tên bảng DynamoDB, đường dẫn tham số SecureString, endpoint quản lý WebSocket và CloudFront origin của bạn. Dùng tên biến và policy role ở mục 5.3.3, thay API ID, stage, Region và ARN riêng của tài khoản. Ảnh bên dưới ghi nhận lần triển khai của nhóm; domain CloudFront và API ID chỉ là ví dụ.
+5. **Kết nối các Lambda.** Kiểm tra `omni-outbound-sender` ở 5.3.3 với bộ nhớ 256 MB, timeout 15 giây, các biến tên bảng, đường dẫn SSM và origin của bạn. Đặt `WS_ENDPOINT` trên Normalizer, API và Outbound thành endpoint quản lý **HTTPS** có stage. Bổ sung quyền `execute-api:ManageConnections` của ba role theo [5.3.1](../1-cognito-ssm-iam/) với API ID vừa tạo. Dành URL `wss://` cho trình duyệt.
 
    ![Màn hình tạo Lambda outbound](/images/5-Workshop/5-3-4/06-lambda-outbound-sender-create-form.png)
 
@@ -43,7 +43,8 @@ Kết nối Telegram với OmniInbox theo hai chiều và cập nhật hội tho
 
    ![Hộp thoại chọn gói ZIP](/images/5-Workshop/5-3-4/19-lambda-code-update-zip-dialog.png)
 
-![Runtime Node.js 22.x và kiến trúc arm64 của Lambda outbound](/images/5-Workshop/5-3-4/14-lambda-outbound-sender-runtime-node22-arm64.png)
+   ![Runtime Node.js 22.x và kiến trúc arm64 của Lambda outbound](/images/5-Workshop/5-3-4/14-lambda-outbound-sender-runtime-node22-arm64.png)
+
 6. **Đăng ký Telegram webhook qua CloudFront.** Trong AWS CloudShell cùng Region, đặt `TELEGRAM_TOKEN_SSM_PATH` và `WEBHOOK_SECRET_SSM_PATH` thành đường dẫn SecureString đã cấu hình ở 5.3.1. Dùng `aws ssm get-parameter --with-decryption` để đọc từng giá trị vào biến shell, không in giá trị ra màn hình. Gọi Telegram `setWebhook` tới `https://<cloudfront-domain-cua-ban>/prod/webhook/telegram`, truyền `secret_token` bằng webhook secret và `allowed_updates` bằng `["message"]`. Telegram gửi giá trị này trong header `X-Telegram-Bot-Api-Secret-Token`; Ingest từ chối request nếu header không khớp. Gọi `getWebhookInfo` để xác minh URL và kiểm tra lỗi giao tin, sau đó xóa các biến shell. Ảnh ghi URL và kết quả của nhóm; hãy dùng domain và đường dẫn tham số của bạn.
 
    ![Đăng ký webhook Telegram qua CloudFront và xác minh bằng getWebhookInfo trên CloudShell](/images/5-Workshop/5-3-4/07-telegram-setwebhook-and-info.png)

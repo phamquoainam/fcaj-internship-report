@@ -21,7 +21,7 @@ Trong phần này, bạn chạy **Agent Portal** và **Customer Simulator** trê
 ## 1. Chọn cách chạy
 
 - **Phát triển không cần AWS.** Chạy `npm run dev` với `VITE_USE_MOCK=true`. Trình duyệt lưu dữ liệu trong `localStorage`. Các tab cùng origin trao đổi sự kiện qua `BroadcastChannel`.
-- **Thử API thật từ máy cá nhân.** Lệnh này chỉ có trong checkout frontend kiểm thử được tài liệu hóa. Chạy `npm run` tại thư mục gốc và xác nhận danh sách có `dev:aws` trước khi chạy `npm run dev:aws`; checkout local hiện tại có thể không có script này. Trong checkout được tài liệu hóa, Vite lắng nghe tại `127.0.0.1:5174`, tắt mock cho tiến trình và chuyển tiếp `/prod/*` tới CloudFront.
+- **Thử REST thật từ máy cá nhân.** Trong bản #15 và #16, `npm run dev:aws` mở Vite tại `127.0.0.1:5174`, tắt mock cho tiến trình, bật xác thực Simulator và chuyển tiếp `/prod/*` tới CloudFront.
 - **Chuẩn bị bản phát hành.** Chạy `npm run build`. Khi triển khai, CloudFront đọc tệp tĩnh từ S3 riêng tư qua OAC. AWS WAF bảo vệ distribution. Behavior `/prod/*` chuyển REST đến API Gateway Regional.
 
 Trong hai chế độ dùng AWS, trình duyệt kết nối trực tiếp tới Cognito và API Gateway WebSocket. Proxy Vite chỉ áp dụng cho REST trong `dev:aws`. Lệnh `npm run preview` và gói `dist/` không có proxy này.
@@ -44,14 +44,14 @@ Hai tab này chia sẻ dữ liệu mô phỏng. Khi thử hai người dùng Cog
 
 ### Chạy lại bộ kiểm thử trên Chromium
 
-Các lệnh Playwright dưới đây áp dụng cho checkout kiểm thử được tài liệu hóa. Trước tiên chạy `npm run` và xác nhận có `test:e2e`, sau đó cài phiên bản Playwright mà checkout khai báo và Chromium một lần.
+Sau `npm ci`, cài Chromium cho phiên bản Playwright của dự án rồi chạy bộ kiểm thử mock với một worker.
 
 ```bash
 npx playwright install chromium
 npm run test:e2e -- --workers=1 --reporter=list
 ```
 
-Checkout kiểm thử #15 của nhóm ghi nhận 34 bài Playwright local đạt. Trong đó, hai bài đo hiệu năng kiểm tra dữ liệu xuất từ hai tab, cách tính p50/p95 và xử lý HTTP 409 cùng lỗi sao chép CSV trên mock. Đây là minh chứng lịch sử cho checkout đó, không phải kết quả cho mọi phiên bản mã nguồn hay repository frontend local hiện tại.
+Checkout kiểm thử #15 của nhóm ghi nhận 34 bài Playwright local đạt. Trong đó, hai bài đo hiệu năng kiểm tra dữ liệu xuất từ hai tab, cách tính p50/p95 và xử lý HTTP 409 cùng lỗi sao chép CSV trên mock.
 
 Để diễn tập quy trình nghiệm thu AWS ngay trên máy, chạy riêng lệnh dưới đây sau khi bộ trên kết thúc.
 
@@ -59,7 +59,7 @@ Checkout kiểm thử #15 của nhóm ghi nhận 34 bài Playwright local đạt
 npm run test:e2e:aws:local
 ```
 
-Trong checkout kiểm thử #16 được tài liệu hóa, lệnh này đã chạy 9 bài kiểm tra an toàn rồi 17 bài bằng dữ liệu mô phỏng. Hai bộ chạy Vite tại `127.0.0.1:5189` và chặn truy cập bên ngoài. Kết quả lịch sử này không khẳng định các script có trong checkout khác. Kiểm tra bằng `npm run` trước khi chạy. Giữ hậu tố `:local` vì `npm run test:e2e:aws` có thể ghi dữ liệu thật.
+Ở bản #16, lệnh này chạy 9 bài kiểm tra an toàn và 17 bài Playwright với dữ liệu mô phỏng. Chạy lần lượt vì hai bộ kiểm thử cùng dùng Vite tại `127.0.0.1:5189`. Giữ hậu tố `:local` khi diễn tập vì `npm run test:e2e:aws` có thể ghi dữ liệu thật.
 
 ## 3. Cấu hình Sydney và đăng nhập
 
@@ -90,7 +90,7 @@ Khi được phép dùng AWS thật, chạy `npm run dev:aws` rồi mở `http:/
 
 ## 4. Tạo và bàn giao bản build
 
-Để tái tạo bản #15, dùng thư mục nguồn sạch tại [`ccd188e`](https://github.com/YuuuuBin2k5/fcaj-omniinbox-frontend/commit/ccd188e65f01f2bfce17842be4352dd06643ae3c). Đặt bản sao của các lần build trước ở ngoài thư mục này để Tailwind không quét nhầm và làm đổi CSS. Nhóm tạo bản #15 từ mã nguồn do `git archive` xuất ra và 9 biến công khai trong manifest, không nạp `.env.local`. Nếu thực hành bằng tệp môi trường, giữ các ID và URL công khai của bước 3 trong `.env.local` và tạo `.env.production.local` cạnh đó. Kiểm tra xem terminal có biến `VITE_*` nào ghi đè cấu hình tệp hay không. Đặt hai cờ production sau.
+Để tái tạo bản #15, dùng thư mục nguồn sạch tại [`ccd188e`](https://github.com/YuuuuBin2k5/fcaj-omniinbox-frontend/commit/ccd188e65f01f2bfce17842be4352dd06643ae3c). Đặt bản sao của các lần build trước ở ngoài thư mục này để Tailwind không quét nhầm và làm đổi CSS. Nhóm tạo bản #15 từ mã nguồn do `git archive` xuất ra và 9 biến công khai trong manifest, không nạp `.env.local`. Nếu thực hành bằng tệp môi trường, giữ các ID và URL công khai của bước 3 trong `.env.local` và tạo `.env.production.local` cạnh đó. Kiểm tra xem terminal có biến `VITE_*` nào ghi đè cấu hình tệp hay không. Đặt hai cờ production sau. Nếu dùng Git, chạy `git rev-parse HEAD` để kiểm tra commit. Nếu dùng bản giải nén, đối chiếu commit nguồn trước khi tạo archive.
 
 ```dotenv
 VITE_USE_MOCK=false
@@ -100,7 +100,7 @@ VITE_SIMULATOR_WEBHOOK_AUTH=true
 `dev:aws` tự bật xác thực Simulator. Khi build, đặt cờ này trong cấu hình production để gửi qua `POST /prod/simulator/webhook/{channel}` có Cognito. Xác nhận API Gateway có route riêng trước khi dùng. Cờ frontend không thay đổi quyền nhận tin của Lambda Ingest. Giữ AI và nút tạo lỗi DLQ tắt.
 
 ```bash
-git rev-parse HEAD
+npm ci --ignore-scripts
 npm test
 npm run build
 ```

@@ -15,11 +15,11 @@ params:
 
 - **AWS Account:** permissions to create and configure the services in the architecture (Cognito, SSM Parameter Store, IAM, DynamoDB, SQS, Lambda, API Gateway, S3, CloudFront, WAF, CloudWatch, SNS, and CloudTrail). In a shared lab account, record resources you create so you can identify and remove them during cleanup.
 - **Telegram Bot:** create your demo bot via BotFather in advance and keep its Bot Token private. Enter it directly into SSM Parameter Store during deployment.
-- **Project Source Code:** clone the backend and frontend repositories locally.
+- **Source code.** Get the [backend revision used for packaging](https://github.com/YuuuuBin2k5/fcaj-omniinbox-backend/tree/3e995b1fe3e8763fe6c6108d8e8c98f656b0681b) and the [frontend revision with the MF-11 tests](https://github.com/YuuuuBin2k5/fcaj-omniinbox-frontend/tree/005e715b912940b152e98f67d6fb0e9e7d4e47ce). Section 5.3.5 identifies the commit used to reproduce release #15.
 
 ## 2. Set a budget alert
 
-In AWS Billing and Cost Management, open **Budgets → Create budget** and create a monthly cost budget for this account. Choose a limit that fits your own lab, then add an email alert at a threshold you select. Confirm the budget appears under **Budgets** before creating resources. This is an alert, not a spending cap. In section 5.6, use the budget name and limit you created; `OmniInbox-Monthly-Budget` is the team's example name.
+In **Billing and Cost Management → Budgets**, check for an existing budget before creating one. Following the [Proposal](../../2-proposal/), set a monthly cost budget of **USD 10** and email alerts when actual spend reaches **80%** and **100%** of the budget. Verify the recipients and both thresholds before provisioning resources. Alerts can be delayed and costs can exceed the budget. Record its name for section 5.6. The team uses `OmniInbox-Monthly-Budget` as an example.
 
 ## 3. Local Tools
 

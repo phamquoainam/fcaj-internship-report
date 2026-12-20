@@ -437,11 +437,11 @@ Open the `prod` stage of the REST API from [section 5.3.3](../3-lambda-rest-api/
 
 Use the `prod` stage of the WebSocket API from [section 5.3.4](../4-telegram-websocket/) to record connection details in CloudWatch Logs. At the end of this step, you will verify a successful `CONNECT` event.
 
-The API Gateway execution log group is separate from the custom access log group created below. In CloudWatch, find the execution group created for your WebSocket API and `prod` stage and set its retention to **1 week (7 days)** as well. The group's generated name includes your API ID and stage; do not substitute the custom access log group.
+The API Gateway execution log group is separate from the custom access log group created below. In CloudWatch, find the execution group created for your WebSocket API and `prod` stage and set its retention to **1 week (7 days)** as well. The group's generated name includes your API ID and stage; do not substitute the custom access log group. This is the recommended lab setting. The [19 December audit CSV](../../../evidence/5-4-2-cloudwatch-2026-12-19.csv) records `no_expiry` for this execution log group in the demo.
 
 #### Create the destination Log Group
 
-1. In CloudWatch, open **Logs** → **Log Management**. On the **Log groups** tab, choose **Create log group**.
+1. In **CloudWatch → Logs → Log Management**, look for `/aws/apigateway/omniinbox-ws-api-prod`. If it exists from 5.3.4, check retention, copy its ARN and skip to stage configuration. Otherwise choose **Create log group**.
 
    {{< workshop-screenshot src="images/5-Workshop/5-3-7/06-00-api-create-log-group.png" alt="Create log group button in CloudWatch Log Management" >}}
 

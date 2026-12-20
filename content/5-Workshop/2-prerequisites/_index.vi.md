@@ -15,11 +15,11 @@ params:
 
 - **Tài khoản AWS:** có quyền tạo và cấu hình các dịch vụ trong kiến trúc (Cognito, SSM Parameter Store, IAM, DynamoDB, SQS, Lambda, API Gateway, S3, CloudFront, WAF, CloudWatch, SNS, CloudTrail). Nếu dùng chung tài khoản lab, ghi lại tài nguyên bạn tạo để nhận diện và dọn dẹp sau.
 - **Telegram Bot:** tạo bot demo của bạn qua BotFather và giữ riêng Bot Token. Nhập token trực tiếp vào SSM Parameter Store khi triển khai.
-- **Mã nguồn dự án:** clone hai repository backend và frontend về máy.
+- **Mã nguồn.** Lấy [backend ở bản dùng để đóng gói](https://github.com/YuuuuBin2k5/fcaj-omniinbox-backend/tree/3e995b1fe3e8763fe6c6108d8e8c98f656b0681b) và [frontend có bộ kiểm thử MF-11](https://github.com/YuuuuBin2k5/fcaj-omniinbox-frontend/tree/005e715b912940b152e98f67d6fb0e9e7d4e47ce). Mục 5.3.5 chỉ rõ commit dùng để tái tạo bản phát hành #15.
 
 ## 2. Tạo cảnh báo ngân sách
 
-Trong AWS Billing and Cost Management, mở **Budgets → Create budget** và tạo ngân sách chi phí theo tháng cho tài khoản này. Chọn hạn mức phù hợp với lab của bạn rồi thêm cảnh báo email ở ngưỡng bạn chọn. Xác nhận ngân sách xuất hiện trong **Budgets** trước khi tạo tài nguyên. Đây là cảnh báo, không phải giới hạn chi tiêu. Ở mục 5.6, dùng tên và hạn mức ngân sách bạn vừa tạo; `OmniInbox-Monthly-Budget` là tên ví dụ của nhóm.
+Trong **Billing and Cost Management → Budgets**, kiểm tra ngân sách hiện có trước khi tạo mới. Theo [Proposal](../../2-proposal/), đặt ngân sách chi phí **10 USD/tháng** và gửi email khi chi phí thực tế đạt **80%** và **100%**. Kiểm tra người nhận và cả hai ngưỡng trước khi tạo tài nguyên. Cảnh báo có thể đến trễ và chi phí vẫn có thể vượt ngân sách. Ghi lại tên ngân sách cho mục 5.6. Nhóm dùng tên ví dụ `OmniInbox-Monthly-Budget`.
 
 ## 3. Công cụ cài đặt trên máy
 

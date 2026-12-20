@@ -437,11 +437,11 @@ Mở stage `prod` của REST API ở [mục 5.3.3](../3-lambda-rest-api/). Acces
 
 Dùng stage `prod` của WebSocket API ở [mục 5.3.4](../4-telegram-websocket/) để ghi thông tin kết nối vào CloudWatch Logs. Cuối bước này, bạn sẽ kiểm tra một sự kiện `CONNECT` thành công.
 
-Execution Log Group do API Gateway tạo riêng, khác với Custom access Log Group tạo bên dưới. Trong CloudWatch, tìm execution group được tạo cho WebSocket API và stage `prod` của bạn rồi đặt retention **1 week (7 days)**. Tên nhóm do AWS tạo có API ID và stage; không dùng thay Log Group access tùy chỉnh.
+Execution Log Group do API Gateway tạo riêng, khác với Custom access Log Group tạo bên dưới. Trong CloudWatch, tìm execution group được tạo cho WebSocket API và stage `prod` của bạn rồi đặt retention **1 week (7 days)**. Tên nhóm do AWS tạo có API ID và stage; không dùng thay Log Group access tùy chỉnh. Đây là thiết lập khuyến nghị cho lab. [CSV kiểm tra ngày 19/12](../../../../evidence/5-4-2-cloudwatch-2026-12-19.csv) ghi nhận nhóm execution log này của bản demo vẫn là `no_expiry`.
 
 #### Tạo Log Group đích
 
-1. Trong CloudWatch, mở **Logs** → **Log Management**. Tại tab **Log groups**, chọn **Create log group**.
+1. Trong **CloudWatch → Logs → Log Management**, tìm `/aws/apigateway/omniinbox-ws-api-prod`. Nếu đã tạo ở 5.3.4, kiểm tra retention, sao chép ARN và chuyển tới phần cấu hình stage. Nếu chưa có, chọn **Create log group**.
 
    {{< workshop-screenshot src="images/5-Workshop/5-3-7/06-00-api-create-log-group.png" alt="Nút Create log group trong CloudWatch Log Management" >}}
 

@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 3. </b> "
 ---
 
-Ba bài viết dưới đây được các thành viên nhóm OmniInbox chia sẻ trên AWS Study Group VN. Hai bài đầu phân tích cách CloudFront phân phối nội dung và xử lý phản hồi từ API. Trong bài thứ ba, em dùng AWS Pricing Calculator để so sánh chi phí của hai cấu hình backend serverless.
+Ba bài viết dưới đây được các thành viên nhóm OmniInbox chia sẻ trên AWS Study Group VN. Hai bài đầu phân tích cách CloudFront phân phối nội dung và xử lý phản hồi từ API. Trong bài thứ ba, Trường Vĩ dùng AWS Pricing Calculator để so sánh chi phí của hai cấu hình backend serverless.
 
 ### [Blog 1 – CloudFront giảm tải cho máy chủ gốc như thế nào khi phát hành GTA VI?](3.1-blog1/)
 
@@ -22,6 +22,6 @@ Một yêu cầu tìm sản phẩm có thể nhận mã 200 kèm trang giao di�
 
 ### [Blog 3 – Tối ưu chi phí backend serverless với 3 triệu yêu cầu mỗi tháng](3.3-blog3/)
 
-Với cùng số lượt gọi, hai cấu hình cho ra dự toán 62,26 USD và 12,73 USD mỗi tháng. Em phân tích bốn khoản giảm nhiều nhất và lý do chi phí DynamoDB lại tăng nhẹ.
+Với cùng số lượt gọi, hai cấu hình cho ra dự toán 62,26 USD và 12,73 USD mỗi tháng. Tác giả phân tích bốn khoản giảm nhiều nhất và lý do chi phí DynamoDB lại tăng nhẹ.
 
 **Người đăng** Nguyễn Đoàn Trường Vĩ · [Xem bài gốc trên Facebook](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2360273931404232/)

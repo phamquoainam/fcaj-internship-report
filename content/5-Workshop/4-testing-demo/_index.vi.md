@@ -13,6 +13,10 @@ params:
 
 Trong phần này, bạn sẽ theo dõi một tin nhắn từ lúc gửi đến khi Portal nhận được sự kiện WebSocket, kiểm tra lịch sử sau khi tải lại và đối chiếu kết quả với CloudWatch. Nhóm dùng môi trường `manual-demo` tại **Asia Pacific (Sydney)** (`ap-southeast-2`), stage `prod`. Telegram là kênh thật. WebChat, Shopee và Zalo là các kênh **mô phỏng**.
 
+**[Xem video demo OmniInbox trên YouTube](https://www.youtube.com/watch?v=oyU8aZz6aiY)** · 16:32
+
+**[Mở OmniInbox trên CloudFront](https://dm57eupshw0mv.cloudfront.net/)**. Để vào hộp thư nhân viên, bạn cần tài khoản do nhóm cấp. Bạn có thể xem [ảnh Portal và kết quả kiểm thử hai chiều](1-message-flow/) mà không cần đăng nhập.
+
 ## 1. Kết quả kiểm thử trên AWS
 
 Ngày 18/12/2026, bộ kiểm thử R1812 trên frontend #14 (`7c272ab`) qua CloudFront đạt [**17/17 bài Playwright**](../../../evidence/5-4-1-manual-2026-12-18-R1812-final.csv). Kết quả này bao gồm 11 kịch bản luồng tin nhắn từ MF-01 đến MF-11. Các phép đo hiệu năng và kiểm tra bảo mật được đánh giá riêng.
@@ -61,8 +65,8 @@ Ngày 18/12/2026, bộ kiểm thử R1812 trên frontend #14 (`7c272ab`) qua Clo
 ## 4. Phạm vi của kết quả kiểm thử {#gap-c}
 
 - **MF-10 trên Portal, ngày 18/12.** Sau khi đồng bộ, lịch sử có hai tin đến và một tin đi. Hội thoại có `version=4` và `unreadCount=1`. Lượt này xác nhận giao diện hiển thị đúng lịch sử. Hai mốc xử lý cách nhau 627 ms chưa đủ để xác định thứ tự ghi trên backend.
-- **GAP C trên DynamoDB, ngày 19/12 — Đạt.** Trong một hội thoại WebChat riêng tại Sydney, chương trình kiểm thử tắt phát WebSocket và chèn tin đến thứ hai sau khi Outbound đọc phiên bản 2 và lưu phản hồi ở trạng thái `SENDING`. Normalizer ghi tin mới, đưa hội thoại lên phiên bản 3 với hai tin chưa đọc. DynamoDB từ chối giao dịch đầu tiên của Outbound vì điều kiện phiên bản không còn đúng. Outbound đọc lại hội thoại và ghi thành công ở lần thứ hai.
+- **GAP C trên DynamoDB, ngày 19/12 — Đạt.** Trong một hội thoại WebChat riêng tại Sydney, chương trình kiểm thử tắt phát WebSocket và chèn tin đến thứ hai sau khi Outbound đọc phiên bản 1, nhận ca và nhận lại phiên bản 2 từ `UpdateCommand`, rồi lưu phản hồi ở trạng thái `SENDING`. Normalizer ghi tin mới, đưa hội thoại lên phiên bản 3 với hai tin chưa đọc. DynamoDB từ chối giao dịch đầu tiên của Outbound vì điều kiện phiên bản không còn đúng. Outbound đọc lại hội thoại và ghi thành công ở lần thứ hai.
 
   Hội thoại chuyển sang `IN_PROGRESS` với `version=4`, giữ `unreadCount=2` và nội dung xem trước của tin đến thứ hai. Lịch sử có hai tin đến và đúng một tin đi ở trạng thái `SENT`. Cả hai bản ghi chống trùng đều ở trạng thái `DONE`. [Xem thứ tự giao dịch theo giờ UTC](../../../evidence/5-4-gap-c-sydney-2026-12-19.csv). Phép thử cô lập này được tính riêng, ngoài 17 bài Playwright của R1812.
-- **Phạm vi cảnh báo.** Hai email ngày 14/12 xác nhận việc gửi cảnh báo lỗi Normalizer. DLQ Alarm được tạo ngày 17/12, sau cả hai lượt thử. Xem [kết quả đối chiếu email và lịch sử Alarm](3-deduplication-retry-dlq/#sns-history).
+- **Phạm vi cảnh báo.** Hai email ngày 14/12 xác nhận việc gửi cảnh báo lỗi Normalizer. Ngày 19/12, hộp thư nhận thêm cảnh báo từ DLQ Alarm trong một lượt kiểm thử riêng. Xem [kết quả đối chiếu email và lịch sử Alarm](3-deduplication-retry-dlq/#sns-history).
 - **Bảo mật và phân quyền.** [Mục 5.4.2](2-auth-access-security/) trình bày kết quả của từng phép thử. Kết quả 17/17 của luồng tin nhắn chưa đủ để kết luận về toàn bộ cấu hình Cognito, quyền nhận ca hay dữ liệu nhạy cảm trong log.

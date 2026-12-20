@@ -21,7 +21,7 @@ Run **Agent Portal** and **Customer Simulator** locally, configure Amazon Cognit
 ## 1. Choose how to run the app
 
 - **Develop without AWS.** Run `npm run dev` with `VITE_USE_MOCK=true`. The browser stores data in `localStorage`. Tabs on the same origin exchange events through `BroadcastChannel`.
-- **Test real APIs from your machine.** This command is available only in the documented frontend test checkout. Run `npm run` in the repository root and confirm `dev:aws` is listed before using `npm run dev:aws`; the current local checkout may not include this script. In the documented checkout, Vite listens on `127.0.0.1:5174`, disables mock mode for that process and proxies `/prod/*` to CloudFront.
+- **Test the live REST API locally.** In #15 and #16, `npm run dev:aws` starts Vite at `127.0.0.1:5174`, disables mock mode for that process, enables Simulator authentication and proxies `/prod/*` to CloudFront.
 - **Prepare a release.** Run `npm run build`. Once deployed, CloudFront reads static files from private S3 through OAC. AWS WAF protects the distribution. The `/prod/*` behavior routes REST requests to Regional API Gateway.
 
 In both AWS modes the browser connects directly to Cognito and API Gateway WebSocket. Only `dev:aws` proxies REST requests. Neither `npm run preview` nor the `dist/` bundle includes that proxy.
@@ -44,14 +44,14 @@ These two tabs share mock data. Use separate browser profiles for the two Cognit
 
 ### Run the Chromium tests
 
-The Playwright commands below apply to the documented test checkout. First run `npm run` and check that `test:e2e` is listed, then install the Playwright version declared by that checkout and Chromium once.
+After `npm ci`, install Chromium for the project’s Playwright version and run the mock suite with one worker.
 
 ```bash
 npx playwright install chromium
 npm run test:e2e -- --workers=1 --reporter=list
 ```
 
-The team's #15 test checkout recorded 34 local Playwright tests passing. These include two performance tests that check exports from two tabs, p50/p95 calculations, HTTP 409 handling and clipboard failures using mock data. This is historical evidence for that checkout, not a result for every source revision or the current local frontend repository.
+The team's #15 test checkout recorded 34 local Playwright tests passing. These include two performance tests that check exports from two tabs, p50/p95 calculations, HTTP 409 handling and clipboard failures using mock data.
 
 To rehearse the AWS acceptance procedure locally, run this separate command after the first suite finishes.
 
@@ -59,7 +59,7 @@ To rehearse the AWS acceptance procedure locally, run this separate command afte
 npm run test:e2e:aws:local
 ```
 
-In the documented #16 test checkout, this command ran 9 safety checks followed by 17 tests with simulated data. Both suites started Vite on `127.0.0.1:5189` and blocked external requests. This historical result does not establish that the scripts exist in another checkout. Check `npm run` before running them. Keep the `:local` suffix for rehearsal because `npm run test:e2e:aws` can write live data.
+In #16 this command runs nine safety checks and 17 Playwright tests with simulated data. Run the suites sequentially because both use Vite at `127.0.0.1:5189`. Keep the `:local` suffix for rehearsals because `npm run test:e2e:aws` can write live data.
 
 ## 3. Configure Sydney and sign in
 
@@ -90,7 +90,7 @@ When the team authorizes access to the live AWS environment, run `npm run dev:aw
 
 ## 4. Build and hand off the frontend
 
-To reproduce #15, use a clean source directory at [`ccd188e`](https://github.com/YuuuuBin2k5/fcaj-omniinbox-frontend/commit/ccd188e65f01f2bfce17842be4352dd06643ae3c). Keep previous build copies outside it so Tailwind cannot pick them up and change the CSS. The team built #15 from a Git archive with the 9 public inputs in the manifest, without loading `.env.local`. To practice with environment files, keep the public IDs and URLs from Step 3 in `.env.local` and create `.env.production.local` alongside it. Check for `VITE_*` shell variables that could override the files. Set these two production flags.
+To reproduce #15, use a clean source directory at [`ccd188e`](https://github.com/YuuuuBin2k5/fcaj-omniinbox-frontend/commit/ccd188e65f01f2bfce17842be4352dd06643ae3c). Keep previous build copies outside it so Tailwind cannot pick them up and change the CSS. The team built #15 from a Git archive with the 9 public inputs in the manifest, without loading `.env.local`. To practice with environment files, keep the public IDs and URLs from Step 3 in `.env.local` and create `.env.production.local` alongside it. Check for `VITE_*` shell variables that could override the files. Set these two production flags. For a Git checkout, verify the commit with `git rev-parse HEAD`. For an extracted archive, verify the source commit before creating the archive.
 
 ```dotenv
 VITE_USE_MOCK=false
@@ -100,7 +100,7 @@ VITE_SIMULATOR_WEBHOOK_AUTH=true
 `dev:aws` enables Simulator authentication automatically. Set the flag explicitly for the build to use the Cognito-protected `POST /prod/simulator/webhook/{channel}` route. Confirm that API Gateway has this dedicated route before using it. The frontend flag does not enable ingestion in Lambda. Leave AI and the DLQ fault button disabled.
 
 ```bash
-git rev-parse HEAD
+npm ci --ignore-scripts
 npm test
 npm run build
 ```

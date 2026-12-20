@@ -23,9 +23,9 @@ In your AWS account, open **S3 → General purpose buckets → Create bucket**. 
 
 ![Enable Block all public access when creating the bucket](/images/5-Workshop/5-3-6/30-s3-create-bucket-ownership-and-block-public-access.png)
 
-## Steps once the REST origin is ready
+## Create the distribution once you have the REST API ID
 
-1. In API Gateway, open your REST API's `prod` stage and copy its **Invoke URL**. Use the hostname without `https://` or `/prod` as the CloudFront REST origin; the `/prod/*` behavior below supplies the stage path. In CloudFront, create a distribution with your S3 bucket as the default origin. For that origin, choose **Origin access control settings (recommended)**, create/select an OAC that signs requests, and set `index.html` as the default root object. After creating the distribution, apply the bucket policy CloudFront generates for that distribution; keep Block Public Access on and verify the policy scopes `s3:GetObject` to the distribution ARN. Save the distribution ID and domain name for later steps.
+1. Get the Regional REST API ID from 5.3.3. In Sydney, the hostname is `<rest-api-id>.execute-api.ap-southeast-2.amazonaws.com`. If the `prod` stage exists, compare this hostname with the **Invoke URL**. Omit the protocol and stage path. In CloudFront, create a distribution with your S3 bucket as the default origin. For that origin, choose **Origin access control settings (recommended)**, create/select an OAC that signs requests, and set `index.html` as the default root object. After creating the distribution, apply the bucket policy CloudFront generates for that distribution; keep Block Public Access on and verify the policy scopes `s3:GetObject` to the distribution ARN. Save the distribution ID and domain name for later steps.
 
    ![Select the pay-as-you-go plan](/images/5-Workshop/5-3-6/33-cloudfront-create-select-pay-as-you-go.png)
 
@@ -34,7 +34,7 @@ In your AWS account, open **S3 → General purpose buckets → Create bucket**. 
    ![Select the S3 origin and grant CloudFront private bucket access](/images/5-Workshop/5-3-6/35-cloudfront-create-private-s3-origin.png)
 
    ![Review CloudFront settings before creation](/images/5-Workshop/5-3-6/37-cloudfront-review-before-creation.png)
-2. Add the REST API as the second origin using the Invoke URL hostname from step 1. For the `/prod/*` behavior, leave the origin path empty because the behavior path includes the `/prod` stage. Use HTTPS to the origin, the `CachingDisabled` cache policy, and the `AllViewerExceptHostHeader` origin request policy. Select the full method group to support `POST`, `PATCH`, and `OPTIONS`.
+2. Add the REST API as the second origin using the hostname from step 1. For the `/prod/*` behavior, leave the origin path empty because the behavior path includes the `/prod` stage. Use HTTPS to the origin, the `CachingDisabled` cache policy, and the `AllViewerExceptHostHeader` origin request policy. Select the full method group to support `POST`, `PATCH`, and `OPTIONS`.
 
    ![Select the HTTP methods for the API behavior](/images/5-Workshop/5-3-6/47-cloudfront-prod-behavior-allowed-http-methods.png)
 
@@ -42,7 +42,7 @@ In your AWS account, open **S3 → General purpose buckets → Create bucket**. 
 3. Associate a WAF Web ACL scoped for CloudFront with your distribution as described below. Add the custom header `x-omni-origin-verify` to the REST API origin and set its value from your `/omniinbox/prod/origin_verify_secret` SecureString. Verify that the relevant Lambda functions validate the header before processing requests. Cognito and WebSocket connections use their own endpoints. The screenshot records the team's distribution and redacted value.
 
    ![Configure the x-omni-origin-verify custom header on the CloudFront REST API origin with the secret value redacted](/images/5-Workshop/5-3-6/43-cloudfront-api-origin-custom-header.png)
-4. Set the frontend's `VITE_REST_API_URL` to `https://<your-cloudfront-domain>/prod`, update `ALLOWED_ORIGIN` on the REST Lambdas to the exact CloudFront website origin, and upload the frontend build to the S3 bucket root. The frontend uses hash navigation. Preserve API error statuses and bodies by avoiding a distribution-wide rule that rewrites `403/404` to `index.html` with HTTP `200`.
+4. Set `ALLOWED_ORIGIN` on Ingest, API and Outbound to `https://<cloudfront-domain>` without a path or trailing slash. Use `https://<cloudfront-domain>/prod` for `VITE_REST_API_URL` in 5.3.5. The Portal uses hash navigation. Preserve API status codes and response bodies. Avoid a distribution-wide rewrite of 403/404 errors to HTTP 200 with `index.html`.
 
    ![S3 confirms the build upload](/images/5-Workshop/5-3-6/54-s3-frontend-upload-succeeded.png)
 
@@ -52,7 +52,7 @@ In your AWS account, open **S3 → General purpose buckets → Create bucket**. 
 
 In this section, you will create a web ACL to protect the OmniInbox web portal, REST API and Telegram webhook. A web ACL contains the rules that AWS WAF applies to requests passing through CloudFront.
 
-Use the distribution you created earlier in section **5.3.6**. Make sure the S3 bucket contains the website files from section **5.3.5** and that `/prod/*` routes to the REST API from section **5.3.3**. The button names below match the English-language AWS console.
+Check that the distribution has both origins and that `/prod/*` routes to the REST API. You can associate the web ACL before uploading the frontend. Wait until S3 contains `index.html` and CloudFront finishes deploying before running E03 in step 6.
 
 ### 1. Identify the distribution
 
@@ -355,6 +355,8 @@ Requests to the API and Telegram webhook can contain tokens in the `Authorizatio
    {{< workshop-screenshot src="images/5-Workshop/5-3-6/waf-06-association.png" alt="The Security tab for OmniInbox-Manual shows Enabled and the associated omniinbox-prod-web-acl (WAFv2) web ACL" >}}
 
 ### 6. Compare an allowed request and a blocked request (E03)
+
+On a first deployment, pause here. Return to [step 5 of 5.3.3](../3-lambda-rest-api/) to configure CORS and deploy REST. Complete 5.3.4 and [upload the frontend in 5.3.5](../5-frontend/) before testing the two requests below.
 
 On your test distribution, send two GET requests to the same file with the same `User-Agent`. Replace the example domain with your CloudFront domain. The ASCII query after `?` includes `q=`.
 
